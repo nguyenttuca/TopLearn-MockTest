@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TopLearn — Mock Test Slides</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    main {
+      width: 100%;
+      max-width: 640px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.5rem;
+    }
+    p {
+      margin: 0 0 24px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    a.card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    a.card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .title { font-weight: 600; }
+    .meta { font-size: 0.875rem; color: var(--muted); margin-top: 4px; }
+    .arrow { color: var(--accent); font-weight: 700; font-size: 1.25rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>TopLearn — Chữa đề Mock Test</h1>
+    <p>Danh sách bộ slide tương tác và tài liệu trực quan cho các kỳ thi thử HSG Tin học.</p>
+    <div class="list">
+      <a class="card" href="./MockTest3.html">
+        <div>
+          <div class="title">TopLearn Mock Test 3</div>
+          <div class="meta">Slide chữa đề 5 bài — 20,0 điểm — 180 phút</div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </main>
+</body>
+</html>
