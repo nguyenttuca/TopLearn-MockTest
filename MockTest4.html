@@ -1,0 +1,2756 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TopLearn Mock Test 4 — Lời giải chi tiết</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg-slide: #f8f7f4;
+  --card: #ffffff;
+  --text: #0f172a;
+  --text-2: #334155;
+  --muted: #64748b;
+  --line: #e2e8f0;
+
+  --blue: #2563eb;    --blue-bg: #eff6ff;    --blue-bd: #bfdbfe;
+  --cyan: #0891b2;    --cyan-bg: #ecfeff;    --cyan-bd: #a5f3fc;
+  --emerald: #059669; --emerald-bg: #ecfdf5; --emerald-bd: #a7f3d0;
+  --amber: #d97706;   --amber-bg: #fffbeb;   --amber-bd: #fde68a;
+  --rose: #e11d48;    --rose-bg: #fff1f2;    --rose-bd: #fecdd3;
+  --violet: #7c3aed;  --violet-bg: #f5f3ff;  --violet-bd: #ddd6fe;
+
+  --sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --mono: "JetBrains Mono", "SFMono-Regular", "Menlo", "Consolas", monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  background: radial-gradient(circle at 50% 0%, #1e293b 0%, #090e1a 78%);
+  font-family: var(--sans); color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+#viewport {
+  width: 100vw; height: 100vh; padding-bottom: 58px;
+  display: flex; align-items: center; justify-content: center;
+}
+#stage {
+  width: 1280px; height: 720px; position: relative; transform-origin: center center;
+  border-radius: 20px; overflow: hidden; background: var(--bg-slide);
+  box-shadow: 0 28px 72px rgba(0,0,0,0.58), 0 0 0 1px rgba(255,255,255,0.12);
+}
+
+.slide {
+  position: absolute; inset: 0; width: 1280px; height: 720px;
+  background: var(--bg-slide); padding: 26px 56px 20px;
+  opacity: 0; pointer-events: none; transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.22s ease;
+  display: flex; flex-direction: column;
+}
+.slide.active { opacity: 1; pointer-events: auto; transform: translateY(0); z-index: 2; }
+.slide.cover {
+  background: linear-gradient(140deg, #0b1120 0%, #172554 62%, #1e1b4b 100%);
+  color: #fff; justify-content: center; padding: 60px 82px;
+}
+
+.top-bar { position: absolute; top: 0; left: 0; right: 0; height: 5px; background: var(--blue); }
+.top-bar.blue { background: var(--blue); }
+.top-bar.cyan { background: var(--cyan); }
+.top-bar.emerald { background: var(--emerald); }
+.top-bar.amber { background: var(--amber); }
+.top-bar.rose { background: var(--rose); }
+.top-bar.violet { background: var(--violet); }
+
+/* Header */
+.hdr {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding-bottom: 11px; border-bottom: 1.5px solid var(--line); margin-bottom: 18px;
+  flex-shrink: 0;
+}
+.hdr-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.prob-tag {
+  font-size: 12.5px; font-weight: 800; color: #0f172a; white-space: nowrap;
+}
+.kicker {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 7px;
+  font-family: var(--mono); font-size: 11.2px; font-weight: 800;
+  letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
+  background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-bd);
+}
+.kicker.cyan { background: var(--cyan-bg); color: var(--cyan); border-color: var(--cyan-bd); }
+.kicker.emerald { background: var(--emerald-bg); color: var(--emerald); border-color: var(--emerald-bd); }
+.kicker.amber { background: var(--amber-bg); color: #b45309; border-color: var(--amber-bd); }
+.kicker.rose { background: var(--rose-bg); color: var(--rose); border-color: var(--rose-bd); }
+.kicker.violet { background: var(--violet-bg); color: var(--violet); border-color: var(--violet-bd); }
+.rail-mini {
+  font-family: var(--mono); font-size: 11.5px; color: var(--muted); font-weight: 700;
+  background: #eef2f6; padding: 4px 11px; border-radius: 999px; white-space: nowrap;
+}
+
+/* Cover */
+.cover-pill {
+  display: inline-flex; align-items: center;
+  padding: 6px 16px; border-radius: 999px; width: fit-content;
+  background: rgba(56,189,248,0.14); border: 1.5px solid rgba(56,189,248,0.45);
+  color: #fde047; font-family: var(--mono); font-size: 12.5px; font-weight: 800; letter-spacing: 0.04em;
+}
+h1.cover-title {
+  font-size: 58px; font-weight: 900; line-height: 1.12; letter-spacing: -0.025em;
+  margin: 22px 0 16px;
+}
+h1.cover-title span { color: #38bdf8; display: block; font-size: 52px; margin-top: 4px; }
+.cover-sub { font-size: 20px; color: #cbd5e1; line-height: 1.6; max-width: 780px; font-weight: 400; }
+.cover-meta { margin-top: 42px; display: flex; gap: 16px; flex-wrap: wrap; }
+.meta-chip {
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 14px; padding: 14px 22px; min-width: 170px;
+}
+.meta-chip small { display: block; color: #94a3b8; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 5px; }
+.meta-chip b { font-family: var(--mono); font-size: 19px; color: #fff; font-weight: 800; }
+.cover-cta { margin-top: 40px; display: flex; align-items: center; gap: 18px; }
+.start-btn {
+  background: #22c55e; color: #0f172a; border: none; border-radius: 12px;
+  padding: 13px 28px; font-family: var(--sans); font-size: 16px; font-weight: 800; cursor: pointer;
+  box-shadow: 0 8px 24px rgba(34,197,94,0.32);
+}
+.start-btn:hover { filter: brightness(1.06); }
+
+/* Headings & Body */
+h2.title {
+  font-size: 29.5px; font-weight: 900; line-height: 1.24; letter-spacing: -0.02em;
+  color: #0f172a; margin-bottom: 14px; flex-shrink: 0;
+}
+.lead { font-size: 18.8px; line-height: 1.56; color: var(--text-2); margin-bottom: 16px; max-width: 1020px; }
+.body { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+.body.top { justify-content: flex-start; }
+
+/* Bullets */
+.points {
+  list-style: none; display: flex; flex-direction: column; gap: 17px;
+  font-size: 20px; line-height: 1.54; color: #1e293b; max-width: 1060px;
+}
+.points.compact { gap: 12px; font-size: 16.5px; line-height: 1.5; }
+.points li { padding-left: 28px; position: relative; }
+.points li::before {
+  content: ""; position: absolute; left: 4px; top: 12px;
+  width: 10px; height: 10px; border-radius: 3px; background: var(--blue);
+}
+.points.compact li { padding-left: 21px; }
+.points.compact li::before { width: 7px; height: 7px; top: 9px; }
+.points.cyan li::before { background: var(--cyan); }
+.points.emerald li::before { background: var(--emerald); }
+.points.amber li::before { background: var(--amber); }
+.points.rose li::before { background: var(--rose); }
+.points.violet li::before { background: var(--violet); }
+
+/* Inline tokens */
+.ic {
+  font-family: var(--mono); font-size: 0.87em; font-weight: 700;
+  background: #e2e8f0; color: #0f172a; padding: 2px 7px; border-radius: 6px;
+}
+.ic-g { background: #d1fae5; color: #065f46; }
+.ic-b { background: #dbeafe; color: #1e40af; }
+.ic-c { background: #cffafe; color: #155e75; }
+.ic-a { background: #fef3c7; color: #92400e; }
+.ic-r { background: #ffe4e6; color: #9f1239; }
+.ic-v { background: #ede9fe; color: #5b21b6; }
+.m { font-weight: 700; color: #1d4ed8; font-style: italic; }
+
+/* Proper Math Typography: Stacked Sigma & Fractions */
+.sigma {
+  display: inline-flex; flex-direction: column; align-items: center;
+  vertical-align: middle; line-height: 1; margin: 0 5px;
+}
+.sigma .sup, .sigma .sub {
+  font-size: 0.56em; font-weight: 700; font-style: italic; line-height: 1.15; white-space: nowrap;
+}
+.sigma .sym {
+  font-size: 1.55em; font-weight: 500; line-height: 0.92; font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+}
+.frac {
+  display: inline-flex; flex-direction: column; align-items: center;
+  vertical-align: middle; margin: 0 4px; line-height: 1.15;
+}
+.frac .num { padding: 0 7px 2px; border-bottom: 2px solid currentColor; white-space: nowrap; }
+.frac .den { padding: 2px 7px 0; white-space: nowrap; }
+.floor { font-size: 1.15em; font-weight: 400; vertical-align: middle; margin: 0 1px; }
+sub, sup { font-size: 0.72em; line-height: 0; }
+.eq-line {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px;
+}
+.eq-line.left { justify-content: flex-start; }
+
+/* Formula Hero */
+.big-formula {
+  margin: 14px 0; padding: 20px 28px; border-radius: 16px;
+  background: #0f172a; color: #fff; font-family: var(--mono);
+  font-size: 26.5px; font-weight: 800; text-align: center; line-height: 1.4;
+  box-shadow: 0 12px 28px rgba(15,23,42,0.14);
+}
+.big-formula.sm { font-size: 22px; padding: 16px 24px; }
+.big-formula .hl { color: #fde047; }
+.big-formula .sky { color: #38bdf8; }
+.big-formula .grn { color: #4ade80; }
+.big-formula .red { color: #fb7185; }
+
+/* Question Hero */
+.q-hero {
+  background: #ffffff; border: 1.5px solid var(--line); border-left: 6px solid var(--blue);
+  border-radius: 15px; padding: 18px 24px; font-size: 21px; font-weight: 700;
+  color: #0f172a; line-height: 1.45; margin-bottom: 18px;
+  box-shadow: 0 4px 16px rgba(15,23,42,0.04);
+}
+.q-hero.cyan { border-left-color: var(--cyan); }
+.q-hero.emerald { border-left-color: var(--emerald); }
+.q-hero.amber { border-left-color: var(--amber); }
+.q-hero.rose { border-left-color: var(--rose); }
+.q-hero.violet { border-left-color: var(--violet); }
+.q-hero small {
+  display: block; font-family: var(--mono); font-size: 11px; font-weight: 800;
+  color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 5px;
+}
+
+/* Callout */
+.callout {
+  margin-top: 16px; padding: 14px 20px; border-radius: 13px;
+  font-size: 16px; line-height: 1.52; border-left: 5px solid var(--blue);
+  background: var(--blue-bg); color: #1e3a8a;
+}
+.callout.cyan { background: var(--cyan-bg); border-color: var(--cyan); color: #155e75; }
+.callout.emerald { background: var(--emerald-bg); border-color: var(--emerald); color: #065f46; }
+.callout.amber { background: var(--amber-bg); border-color: var(--amber); color: #92400e; }
+.callout.rose { background: var(--rose-bg); border-color: var(--rose); color: #9f1239; }
+.callout.violet { background: var(--violet-bg); border-color: var(--violet); color: #4c1d95; }
+
+/* Grids & Cards */
+.cols-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-code { display: grid; grid-template-columns: 1.38fr 0.82fr; gap: 20px; flex: 1; min-height: 0; align-items: stretch; }
+.grid-sim { display: grid; grid-template-columns: 1.34fr 0.66fr; gap: 18px; flex: 1; min-height: 0; align-items: stretch; }
+
+.card {
+  background: #fff; border: 1.5px solid var(--line); border-radius: 16px;
+  padding: 20px 22px; box-shadow: 0 6px 20px rgba(15,23,42,0.042);
+  display: flex; flex-direction: column; gap: 10px; min-height: 0;
+}
+.card.t-blue { border-top: 5px solid var(--blue); }
+.card.t-cyan { border-top: 5px solid var(--cyan); }
+.card.t-emerald { border-top: 5px solid var(--emerald); }
+.card.t-amber { border-top: 5px solid var(--amber); }
+.card.t-rose { border-top: 5px solid var(--rose); }
+.card.t-violet { border-top: 5px solid var(--violet); }
+.card h3 { font-size: 18.5px; font-weight: 800; color: #0f172a; line-height: 1.3; }
+.card p { font-size: 15.5px; line-height: 1.54; color: var(--text-2); }
+
+.badge {
+  display: inline-block; width: fit-content; padding: 4px 10px; border-radius: 7px;
+  font-family: var(--mono); font-size: 11.5px; font-weight: 800;
+}
+.b-blue { background: var(--blue-bg); color: var(--blue); }
+.b-cyan { background: var(--cyan-bg); color: var(--cyan); }
+.b-emerald { background: var(--emerald-bg); color: var(--emerald); }
+.b-amber { background: var(--amber-bg); color: #b45309; }
+.b-rose { background: var(--rose-bg); color: var(--rose); }
+.b-violet { background: var(--violet-bg); color: var(--violet); }
+
+/* Tables */
+table.clean {
+  width: 100%; border-collapse: collapse; font-size: 16.5px; background: #fff;
+  border-radius: 14px; overflow: hidden; box-shadow: 0 6px 20px rgba(15,23,42,0.042);
+}
+table.clean th { background: #0f172a; color: #fff; text-align: left; padding: 11px 16px; font-size: 13.5px; font-weight: 700; }
+table.clean td { padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+table.clean tr:last-child td { border-bottom: none; }
+table.clean tr.clickable { cursor: pointer; transition: background 0.12s; }
+table.clean tr.clickable:hover td { background: var(--blue-bg); }
+table.clean tr.hi-row td { background: var(--emerald-bg); font-weight: 700; color: #065f46; }
+table.clean tr.bad-row td { background: var(--rose-bg); font-weight: 700; color: #9f1239; }
+table.clean tr.warn-row td { background: var(--amber-bg); font-weight: 700; color: #92400e; }
+
+/* Code Box */
+.code-box {
+  background: #0f172a; border-radius: 16px; overflow: hidden;
+  box-shadow: 0 12px 30px rgba(15,23,42,0.16);
+  display: flex; flex-direction: column; height: 100%; min-height: 0;
+}
+.code-hdr {
+  background: #1e293b; padding: 9px 15px; display: flex; align-items: center; gap: 10px;
+  border-bottom: 1px solid #334155; flex-shrink: 0;
+}
+.leds { display: flex; gap: 6px; }
+.leds span { width: 10px; height: 10px; border-radius: 50%; }
+.leds span:nth-child(1) { background: #ef4444; }
+.leds span:nth-child(2) { background: #facc15; }
+.leds span:nth-child(3) { background: #4ade80; }
+.code-name { font-family: var(--mono); font-size: 12.8px; color: #38bdf8; font-weight: 700; }
+.code-tag {
+  font-family: var(--mono); font-size: 10.8px; font-weight: 700;
+  color: #4ade80; background: rgba(74,222,128,0.14); padding: 2px 8px; border-radius: 6px;
+}
+.copy-btn {
+  margin-left: auto; background: #334155; color: #f8fafc; border: none;
+  border-radius: 7px; padding: 5px 11px; font-family: var(--mono); font-size: 11.2px;
+  font-weight: 700; cursor: pointer;
+}
+.copy-btn:hover { background: #475569; }
+.copy-btn.copied { background: #10b981; }
+pre.code {
+  padding: 13px 18px; font-family: var(--mono); font-size: 13.2px; line-height: 1.44;
+  color: #e2e8f0; flex: 1; overflow: auto; user-select: text; tab-size: 4;
+}
+pre.code.sm { font-size: 12.1px; line-height: 1.38; padding: 11px 16px; }
+.kw { color: #c084fc; font-weight: 700; }
+.fn { color: #38bdf8; font-weight: 700; }
+.num { color: #fb923c; }
+.str { color: #4ade80; }
+.dir { color: #f472b6; font-weight: 700; }
+.com { color: #94a3b8; font-style: italic; }
+
+/* Step list */
+.step-list { display: flex; flex-direction: column; gap: 10px; }
+.step-item {
+  display: flex; align-items: flex-start; gap: 11px;
+  background: #f8fafc; border: 1.5px solid var(--line); border-radius: 11px; padding: 10px 13px;
+}
+.step-num {
+  width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0;
+  background: var(--blue); color: #fff; font-family: var(--mono);
+  font-size: 11.8px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
+}
+.step-num.cyan { background: var(--cyan); }
+.step-num.emerald { background: var(--emerald); }
+.step-num.amber { background: var(--amber); }
+.step-num.rose { background: var(--rose); }
+.step-num.violet { background: var(--violet); }
+.step-txt { font-size: 14.2px; line-height: 1.46; color: #1e293b; }
+
+/* Multiples / array chips */
+.mult-row { display: flex; align-items: center; gap: 9px; margin: 7px 0; flex-wrap: wrap; }
+.mult-lbl { width: 130px; font-weight: 800; font-size: 16px; color: #0f172a; }
+.m-chip {
+  min-width: 46px; height: 40px; border-radius: 9px; padding: 0 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 15.5px; font-weight: 800;
+  background: #fff; border: 1.5px solid #cbd5e1; color: #475569;
+}
+.m-chip.a { background: #eff6ff; border-color: #93c5fd; color: #1e40af; }
+.m-chip.b { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+.m-chip.both { background: #059669; border-color: #047857; color: #fde047; }
+
+/* Simulation widgets */
+.sim-bar {
+  background: #0f172a; color: #fff; border-radius: 13px;
+  padding: 9px 15px; display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap; flex-shrink: 0;
+}
+.sim-lbl { font-size: 13px; font-weight: 600; color: #cbd5e1; }
+.btn-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.btn {
+  border: none; border-radius: 9px; padding: 6px 13px;
+  font-family: var(--sans); font-size: 12.6px; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn-blue { background: var(--blue); color: #fff; }
+.btn-cyan { background: var(--cyan); color: #fff; }
+.btn-emerald { background: var(--emerald); color: #fff; }
+.btn-amber { background: #facc15; color: #0f172a; }
+.btn-rose { background: var(--rose); color: #fff; }
+.btn-violet { background: var(--violet); color: #fff; }
+.btn-ghost { background: #334155; color: #f8fafc; }
+.btn-light { background: #e2e8f0; color: #0f172a; }
+.btn.sel { outline: 2.5px solid #fde047; outline-offset: 1px; }
+
+.scan-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; margin-top: 6px; }
+.sc-cell {
+  height: 48px; border-radius: 10px; border: 2px solid var(--line); background: #f8fafc;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 16px; font-weight: 800; color: #64748b;
+  transition: all 0.15s ease;
+}
+.sc-cell.cur { border-color: #2563eb; background: #dbeafe; color: #1e3a8a; transform: scale(1.08); }
+.sc-cell.hit { background: #059669; border-color: #047857; color: #fde047; }
+.sc-cell.miss { background: #f1f5f9; border-color: #e2e8f0; color: #94a3b8; }
+.sc-cell.hit.cur { box-shadow: 0 0 0 4px #fde047; }
+
+.kv-box {
+  background: #f8fafc; border: 1.5px solid var(--line); border-radius: 11px;
+  padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--mono); font-size: 13.8px; font-weight: 700;
+}
+.kv-ok { background: var(--emerald-bg); border-color: var(--emerald-bd); color: #065f46; }
+.kv-no { background: var(--rose-bg); border-color: var(--rose-bd); color: #9f1239; }
+.kv-warn { background: var(--amber-bg); border-color: var(--amber-bd); color: #92400e; }
+.ans-tile { background: #0f172a; color: #fff; border-radius: 13px; padding: 12px 16px; text-align: center; }
+.ans-tile small { display: block; font-family: var(--mono); font-size: 10.8px; color: #94a3b8; margin-bottom: 2px; }
+.ans-tile b { font-family: var(--mono); font-size: 34px; color: #4ade80; font-weight: 900; }
+
+/* Sim 2 */
+.track-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.track-lbl { font-size: 14px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+.track-rail { display: grid; gap: 4px; align-items: center; }
+.t-dot {
+  height: 35px; border-radius: 8px; border: 1.5px solid var(--line); background: #f8fafc;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 11.5px; font-weight: 800; color: #94a3b8;
+}
+.t-dot.a-step { background: #dbeafe; border-color: #3b82f6; color: #1e40af; }
+.t-dot.b-step { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+.t-dot.both-step { background: #059669; border-color: #047857; color: #fde047; transform: scale(1.06); }
+.t-dot.head-a { box-shadow: 0 0 0 3px #2563eb; }
+.t-dot.head-b { box-shadow: 0 0 0 3px #d97706; }
+
+/* Sim 3 */
+.euc-table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 14px; }
+.euc-table th { background: #f1f5f9; color: #475569; padding: 8px 11px; text-align: left; font-size: 11.8px; border-bottom: 2px solid var(--line); }
+.euc-table td { padding: 8px 11px; border-bottom: 1px solid var(--line); }
+.euc-table tr.active-row td { background: #fef9c3; font-weight: 800; color: #0f172a; }
+.euc-table tr.done-row td { background: var(--emerald-bg); font-weight: 800; color: #065f46; }
+
+/* Sim 4 */
+.meter-group { display: flex; flex-direction: column; gap: 10px; }
+.meter-row { display: flex; flex-direction: column; gap: 4px; }
+.meter-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12.5px; font-weight: 800; }
+.meter-bg { height: 20px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+.meter-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+.lab-inputs { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label { font-family: var(--mono); font-size: 11px; font-weight: 800; color: var(--muted); }
+.field input {
+  width: 215px; padding: 7px 11px; border: 1.5px solid #cbd5e1; border-radius: 9px;
+  font-family: var(--mono); font-size: 13.5px; font-weight: 700; color: #0f172a; background: #fff;
+}
+
+/* Sim 5 (Bai 2 balance) */
+.b2-strip { display: grid; grid-template-columns: repeat(9, 1fr); gap: 8px; }
+.b2-cell {
+  border: 2px solid var(--line); border-radius: 12px; padding: 10px 6px; text-align: center;
+  background: #f8fafc; transition: all 0.16s ease;
+}
+.b2-cell .ch { font-family: var(--mono); font-size: 22px; font-weight: 900; color: #0f172a; }
+.b2-cell .val { font-family: var(--mono); font-size: 12px; font-weight: 800; margin-top: 3px; }
+.b2-cell .bal { font-family: var(--mono); font-size: 13px; font-weight: 800; margin-top: 5px; background: #e2e8f0; border-radius: 6px; padding: 2px 4px; }
+.b2-cell.in-best { background: #ecfdf5; border-color: #10b981; }
+.b2-cell.cur { border-color: #0891b2; background: #ecfeff; transform: translateY(-4px); box-shadow: 0 8px 16px rgba(8,145,178,0.22); }
+.b2-cell.match { background: #fef08a; border-color: #d97706; }
+
+/* Sim 6 (Bai 3 cap bars + k red target columns) */
+.b3-bars { display: flex; align-items: flex-end; gap: 14px; height: 262px; padding: 28px 18px 8px; border-bottom: 2px solid #94a3b8; position: relative; }
+.b3-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; position: relative; min-width: 0; }
+.b3-div { width: 2px; height: 205px; border-left: 2px dashed #cbd5e1; margin: 0 4px 26px; flex-shrink: 0; }
+.b3-stack { width: 56px; border-radius: 9px 9px 0 0; overflow: hidden; display: flex; flex-direction: column-reverse; }
+.b3-keep { background: #059669; transition: height 0.25s ease; }
+.b3-cut { background: repeating-linear-gradient(45deg, #fecdd3, #fecdd3 5px, #ffe4e6 5px, #ffe4e6 10px); transition: height 0.25s ease; }
+.b3-red { background: repeating-linear-gradient(-45deg, #e11d48, #e11d48 5px, #fb7185 5px, #fb7185 10px); border: 2px solid #be123c; border-bottom: none; border-radius: 9px 9px 0 0; width: 56px; transition: height 0.25s ease; }
+.b3-lbl { font-family: var(--mono); font-size: 12px; font-weight: 800; margin-top: 7px; color: #0f172a; white-space: nowrap; }
+.b3-lbl.red { color: #be123c; }
+.b3-val { font-family: var(--mono); font-size: 12px; font-weight: 800; color: #047857; margin-bottom: 4px; white-space: nowrap; }
+.b3-val.red { color: #be123c; }
+.b3-cap-line {
+  position: absolute; left: 8px; right: 8px; border-top: 2.5px dashed #e11d48; pointer-events: none; transition: bottom 0.25s ease; z-index: 3;
+}
+.b3-cap-tag {
+  position: absolute; left: 0; top: -25px; background: #e11d48; color: #fff;
+  font-family: var(--mono); font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 6px; white-space: nowrap;
+}
+
+/* Sim 7 (Bai 4 deque) */
+.b4-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+.b4-cell {
+  border: 2px solid var(--line); border-radius: 12px; padding: 12px 8px; text-align: center; background: #f8fafc;
+}
+.b4-cell .idx { font-family: var(--mono); font-size: 11.5px; color: var(--muted); font-weight: 700; }
+.b4-cell .sv { font-family: var(--mono); font-size: 24px; font-weight: 900; color: #0f172a; margin: 4px 0; }
+.b4-cell .av { font-family: var(--mono); font-size: 11.5px; color: #475569; }
+.b4-cell.in-win { background: #eff6ff; border-color: #3b82f6; }
+.b4-cell.bad-win { background: #fff1f2; border-color: #e11d48; }
+.b4-cell.best-win { background: #ecfdf5; border-color: #059669; }
+
+/* Sim 8 (Bai 5 stairs DP) */
+.b5-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+.b5-step {
+  border: 2px solid var(--line); border-radius: 13px; padding: 12px 8px; text-align: center; background: #fff;
+}
+.b5-step.broken { background: #fff1f2; border-color: #e11d48; }
+.b5-step.cur-step { border-color: #059669; background: #ecfdf5; box-shadow: 0 0 0 3px rgba(5,150,105,0.22); }
+.b5-step .st-i { font-family: var(--mono); font-size: 12px; font-weight: 800; color: #475569; }
+.b5-step .st-dp { font-family: var(--mono); font-size: 14px; font-weight: 800; margin-top: 6px; padding: 4px 6px; border-radius: 7px; }
+.dp0-pill { background: #dbeafe; color: #1e40af; }
+.dp1-pill { background: #fef3c7; color: #92400e; }
+
+/* Footer */
+.ftr {
+  margin-top: auto; padding-top: 9px; display: flex; justify-content: space-between; align-items: center;
+  font-size: 12.2px; color: var(--muted); font-weight: 600; flex-shrink: 0;
+}
+.ftr-num {
+  font-family: var(--mono); font-size: 11.8px; font-weight: 800;
+  background: #e2e8f0; color: #0f172a; padding: 2px 10px; border-radius: 999px;
+}
+
+/* Bottom Floating Dock */
+#dock {
+  position: fixed; bottom: 11px; left: 50%; transform: translateX(-50%);
+  background: rgba(15,23,42,0.95); backdrop-filter: blur(8px);
+  border: 1px solid rgba(148,163,184,0.28); border-radius: 999px;
+  padding: 5px 12px; display: flex; align-items: center; gap: 4px;
+  color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,0.45); z-index: 100; white-space: nowrap;
+}
+.dock-btn {
+  background: transparent; color: #e2e8f0; border: none; border-radius: 999px;
+  padding: 6px 11px; font-family: var(--sans); font-size: 12.4px; font-weight: 700; cursor: pointer;
+}
+.dock-btn:hover { background: #1e293b; color: #fff; }
+.dock-p { font-family: var(--mono); font-size: 11.5px; color: #94a3b8; padding: 5px 9px; }
+.dock-p.cur-p { background: #2563eb; color: #fff; }
+.dock-sep { width: 1px; height: 18px; background: #334155; margin: 0 4px; }
+#counter { font-family: var(--mono); font-size: 12.4px; font-weight: 800; color: #fde047; min-width: 72px; text-align: center; }
+
+/* TOC Modal */
+#toc {
+  position: fixed; inset: 0; background: rgba(7,11,20,0.78); backdrop-filter: blur(4px);
+  display: none; align-items: center; justify-content: center; z-index: 200;
+}
+#toc.open { display: flex; }
+.toc-panel {
+  width: min(1100px, 94vw); height: min(84vh, 660px); background: var(--bg-slide); border-radius: 20px;
+  padding: 22px 26px; display: flex; flex-direction: column; gap: 14px;
+}
+.toc-tabs { display: flex; gap: 7px; flex-wrap: wrap; border-bottom: 1.5px solid var(--line); padding-bottom: 11px; }
+.toc-tab {
+  background: #fff; border: 1.5px solid var(--line); border-radius: 9px;
+  padding: 6px 13px; font-family: var(--sans); font-size: 13px; font-weight: 700; color: #475569; cursor: pointer;
+}
+.toc-tab.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+.toc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; overflow-y: auto; align-content: start; padding-right: 4px; }
+.toc-item {
+  background: #fff; border: 1.5px solid var(--line); border-radius: 11px;
+  padding: 10px 12px; text-align: left; cursor: pointer; font-family: var(--sans);
+}
+.toc-item:hover { border-color: var(--blue); background: var(--blue-bg); }
+.toc-item.cur { border-color: #0f172a; background: #fef9c3; }
+.toc-item small { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--muted); font-weight: 800; margin-bottom: 3px; }
+.toc-item b { font-size: 12.6px; color: #0f172a; line-height: 1.3; }
+</style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+<section class="slide cover active" data-chapter="Tổng quan" data-title="Trang bìa">
+<div class="cover-pill">TOÁN &amp; LẬP TRÌNH THI ĐẤU · HSG TỈNH</div>
+<h1 class="cover-title">TopLearn Mock Test 4<span>Lời giải từng bước từ gốc</span></h1>
+<p class="cover-sub">Bám sát tư duy viết tay: đặt câu hỏi gốc, bóc tách từng biến đổi đại số, bắt lỗi bản nháp sai trước khi sửa thành đúng, và kiểm chứng toàn bộ bằng 200 test.</p>
+<div class="cover-meta">
+  <div class="meta-chip"><small>TỔNG SỐ BÀI</small><b>5 bài</b></div>
+  <div class="meta-chip"><small>THỜI GIAN</small><b>180 phút</b></div>
+  <div class="meta-chip"><small>TỔNG ĐIỂM</small><b>20,0 điểm</b></div>
+  <div class="meta-chip"><small>BỘ NHỚ</small><b>512 MB</b></div>
+</div>
+<div class="cover-cta">
+  <button class="start-btn" onclick="go(1)">Bắt đầu xem →</button>
+  <span style="font-family:var(--mono);font-size:12.5px;color:#94a3b8;">← / → chuyển slide · M mở mục lục</span>
+</div></section>
+<section class="slide" data-chapter="Tổng quan" data-title="Bản đồ 5 bài & hướng giải">
+  <div class="top-bar blue"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="kicker blue">TỔNG QUAN</span></div>
+    <span class="rail-mini">Nhấn vào từng bài để nhảy nhanh</span>
+  </div>
+  <h2 class="title">Bản đồ 5 bài thi TopLearn Mock Test 4</h2>
+  
+<div class="body">
+  <table class="clean" style="font-size:16.8px;">
+    <thead><tr><th>Bài</th><th>Tên bài</th><th>Tệp I/O</th><th>TG</th><th>Điểm</th><th>Hướng giải chính</th></tr></thead>
+    <tbody>
+      <tr class="clickable" onclick="jumpChapter('Bài 1')"><td><b>Bài 1</b></td><td>Chia hết cho cả a và b</td><td><span class="ic">bai1.inp/.out</span></td><td>1,0s</td><td><b>6,0</b></td><td><span class="ic">a' = a / gcd</span> · <span class="ic">⌊n / L⌋</span> · chặn tràn <span class="ic">a' &gt; n / b</span></td></tr>
+      <tr class="clickable" onclick="jumpChapter('Bài 2')"><td><b>Bài 2</b></td><td>Xâu cân bằng</td><td><span class="ic">bai2.inp/.out</span></td><td>1,0s</td><td><b>5,0</b></td><td><span class="ic">cnt0, cnt1</span> → <span class="ic">val = cnt0 − cnt1</span> → <span class="ic">First[]</span></td></tr>
+      <tr class="clickable" onclick="jumpChapter('Bài 3')"><td><b>Bài 3</b></td><td>Đội tình nguyện viên</td><td><span class="ic">bai3.inp/.out</span></td><td>1,0s</td><td><b>4,0</b></td><td>CNP trên <span class="ic">D</span>: <span class="ic">∑ min(a_i, D) ≥ k · D</span></td></tr>
+      <tr class="clickable" onclick="jumpChapter('Bài 4')"><td><b>Bài 4</b></td><td>Dãy tiêu chuẩn</td><td><span class="ic">bai4.inp/.out</span></td><td>2,0s</td><td><b>3,0</b></td><td>Sàng ước <span class="ic">d² ≤ R</span> + 2 con trỏ &amp; <span class="ic">deque</span> đơn điệu</td></tr>
+      <tr class="clickable" onclick="jumpChapter('Bài 5')"><td><b>Bài 5</b></td><td>Leo bậc</td><td><span class="ic">bai5.inp/.out</span></td><td>2,0s</td><td><b>2,0</b></td><td><span class="ic">dp0 / dp1</span> + <span class="ic">pre[]</span> (tối ưu O(n·L))</td></tr>
+    </tbody>
+  </table>
+  <div class="callout" style="margin-top:20px;">Mỗi bài đều đi từ cách làm tự nhiên nhất, giải thích rõ <b>vì sao phải đổi hướng</b> khi lên subtask cao hơn.</div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Tổng quan</span><span class="ftr-num">02 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 1" data-title="Đề bài & yêu cầu">
+  <div class="top-bar blue"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 1</span><span class="kicker blue">BÀI 1 · HIỂU ĐỀ</span></div>
+    <span class="rail-mini">6,0 điểm · 1,0s · bai1.inp/.out</span>
+  </div>
+  <h2 class="title">Bài 1: Chia hết cho cả a và b</h2>
+  
+<div class="body">
+  <ul class="points">
+    <li>Cho ba số nguyên dương <span class="m">n, a, b</span> (<span class="m">1 ≤ n, a, b ≤ 10¹⁸</span>).</li>
+    <li>Đếm số lượng các số nguyên dương <span class="m">x</span> thỏa mãn: <span class="m">1 ≤ x ≤ n</span> và <span class="m">x</span> chia hết cho <b>cả <span class="m">a</span> lẫn <span class="m">b</span></b>.</li>
+    <li>Ghi một số nguyên duy nhất là kết quả tìm được ra <span class="ic">bai1.out</span>.</li>
+  </ul>
+  <div class="callout">Lưu ý: đề yêu cầu số <b>nguyên dương</b> (<span class="m">x ≥ 1</span>), không đếm số <span class="m">0</span>.</div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 1</span><span class="ftr-num">03 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 1" data-title="Ví dụ mẫu & lộ trình">
+  <div class="top-bar blue"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 1</span><span class="kicker blue">BÀI 1 · LỘ TRÌNH</span></div>
+    <span class="rail-mini">3 subtask</span>
+  </div>
+  <h2 class="title">Ví dụ mẫu & 3 subtask</h2>
+  
+<div class="body" style="gap:18px;">
+  <table class="clean" style="font-size:17.5px;">
+    <thead><tr><th style="width:18%">bai1.inp</th><th style="width:14%">bai1.out</th><th>Giải thích</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ic">20 2 5</span></td><td><b style="color:var(--emerald);font-family:var(--mono);font-size:22px;">2</b></td><td>Các số ≤ 20 chia hết cho cả 2 và 5 là <b>10</b> và <b>20</b>.</td></tr>
+      <tr><td><span class="ic">10 4 6</span></td><td><b style="color:var(--rose);font-family:var(--mono);font-size:22px;">0</b></td><td>Số dương nhỏ nhất chia hết cho cả 4 và 6 là <b>12 &gt; 10</b>.</td></tr>
+    </tbody>
+  </table>
+  <div class="cols-3">
+    <div class="card t-emerald"><span class="badge b-emerald">SUB 1 · 40% (2,4đ)</span><h3>n, a, b ≤ 10⁶</h3><p>Duyệt thẳng từng số <span class="m">1..n</span> rồi đếm.</p></div>
+    <div class="card t-amber"><span class="badge b-amber">SUB 2 · 30% (1,8đ)</span><h3>n ≤ 10¹⁸; a, b ≤ 10⁹</h3><p>Dùng <span class="ic">L = LCM(a, b)</span>, đáp án <span class="ic">⌊n / L⌋</span>.</p></div>
+    <div class="card t-violet"><span class="badge b-violet">SUB 3 · 30% (1,8đ)</span><h3>n, a, b ≤ 10¹⁸</h3><p>Đặt <span class="ic">a' = a / gcd</span>; chặn tràn trước khi nhân <span class="ic">a' * b</span>.</p></div>
+  </div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 1</span><span class="ftr-num">04 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 1" data-title="Sub 1: Ý tưởng duyệt thẳng">
+  <div class="top-bar emerald"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 1</span><span class="kicker emerald">SUB 1 · Ý TƯỞNG</span></div>
+    <span class="rail-mini">n, a, b ≤ 10⁶</span>
+  </div>
+  <h2 class="title">Subtask 1: Hỏi trực tiếp từng số từ 1 đến n</h2>
+  
+<div class="body">
+  <div class="q-hero emerald"><small>Cách đơn giản nhất</small>Duyệt qua lần lượt <span class="m">x = 1, 2, …, n</span>; số nào thỏa <span class="ic ic-g">x % a == 0 && x % b == 0</span> thì cộng 1 vào <span class="ic">Ans</span>.</div>
+  <ul class="points emerald">
+    <li>Trong 1 giây, C++ chạy được khoảng <b>10⁸ phép tính</b> cơ bản.</li>
+    <li>Với <span class="m">n ≤ 10⁶</span>, vòng lặp chỉ chạy tối đa 1 triệu lần (&lt; 0,01 giây) → qua chắc chắn <b>2,4 điểm</b>.</li>
+  </ul>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 1</span><span class="ftr-num">05 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 1" data-title="Sub 1: Chạy tay">
+  <div class="top-bar emerald"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 1</span><span class="kicker emerald">SUB 1 · CHẠY TAY</span></div>
+    <span class="rail-mini">n = 20, a = 2, b = 5</span>
+  </div>
+  <h2 class="title">Chạy tay kiểm tra từng số (a = 2, b = 5)</h2>
+  
+<div class="body">
+  <table class="clean">
+    <thead><tr><th>x</th><th>x % 2</th><th>x % 5</th><th>Chia hết cả 2 &amp; 5?</th><th>Ans</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>1</td><td>1</td><td>Không</td><td>0</td></tr>
+      <tr><td>2</td><td>0</td><td>2</td><td>Chỉ chia hết 2 → Không</td><td>0</td></tr>
+      <tr><td>5</td><td>1</td><td>0</td><td>Chỉ chia hết 5 → Không</td><td>0</td></tr>
+      <tr class="hi-row"><td>10</td><td>0</td><td>0</td><td>Có (+1)</td><td>1</td></tr>
+      <tr><td>11..19</td><td>—</td><td>—</td><td>Không có số nào</td><td>1</td></tr>
+      <tr class="hi-row"><td>20</td><td>0</td><td>0</td><td>Có (+1)</td><td>2</td></tr>
+    </tbody>
+  </table>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 1</span><span class="ftr-num">06 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 1" data-title="Mô phỏng: Máy quét Sub 1">
+  <div class="top-bar emerald"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 1</span><span class="kicker emerald">SUB 1 · MÔ PHỎNG</span></div>
+    <span class="rail-mini">Vòng lặp for x = 1..n</span>
+  </div>
+  <h2 class="title">Mô phỏng: Máy quét duyệt thẳng từng số</h2>
+  
+<div class="body top" style="gap:12px;">
+  <div class="sim-bar">
+    <span class="sim-lbl" id="s1Status">Sẵn sàng (n = 20, a = 2, b = 5)</span>
+    <div class="btn-row">
+      <button class="btn btn-light sel" onclick="s1Preset(20,2,5,this)">VD1: 20, 2, 5</button>
+      <button class="btn btn-light" onclick="s1Preset(12,4,6,this)">VD2: 12, 4, 6</button>
+      <button class="btn btn-light" onclick="s1Preset(24,3,4,this)">24, 3, 4</button>
+      <button class="btn btn-amber" onclick="s1Step()">+1 bước</button>
+      <button class="btn btn-emerald" id="s1PlayBtn" onclick="s1Toggle()">▶ Tự chạy</button>
+      <button class="btn btn-ghost" onclick="s1Reset()">Đặt lại</button>
+    </div>
+  </div>
+  <div class="grid-sim">
+    <div class="card" style="justify-content:center;">
+      <div style="font-size:13.5px;color:var(--muted);font-weight:700;margin-bottom:4px;">Xanh lá = chia hết cho cả a và b:</div>
+      <div class="scan-grid" id="s1Grid"></div>
+    </div>
+    <div class="card" style="justify-content:space-between;">
+      <div>
+        <h3 style="margin-bottom:10px;">Kiểm tra số đang xét</h3>
+        <div class="kv-box" style="margin-bottom:8px;"><span>x hiện tại</span><b id="s1Cur">—</b></div>
+        <div class="kv-box" id="s1ChkA" style="margin-bottom:8px;"><span>x % a == 0 ?</span><b>—</b></div>
+        <div class="kv-box" id="s1ChkB"><span>x % b == 0 ?</span><b>—</b></div>
+      </div>
+      <div class="ans-tile"><small>BIẾN ĐẾM Ans</small><b id="s1Ans">0</b></div>
+    </div>
+  </div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 1</span><span class="ftr-num">07 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 1" data-title="Sub 1: Code bai1_sub1.cpp">
+  <div class="top-bar emerald"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 1</span><span class="kicker emerald">SUB 1 · CODE</span></div>
+    <span class="rail-mini">O(n) · O(1)</span>
+  </div>
+  <h2 class="title">Code Subtask 1 (40% = 2,4 điểm)</h2>
+  <div class="grid-code"><div class="code-box">
+  <div class="code-hdr">
+    <div class="leds"><span></span><span></span><span></span></div>
+    <span class="code-name">bai1_sub1.cpp</span><span class="code-tag">40% điểm</span>
+    <button class="copy-btn" onclick="copyCode(this)">Sao chép</button>
+  </div>
+  <pre class="code"><span class="dir">#include</span> <span class="str">&lt;bits/stdc++.h&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> std;
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    ios::<span class="fn">sync_with_stdio</span>(<span class="num">0</span>);
+    cin.<span class="fn">tie</span>(<span class="num">0</span>);
+    <span class="fn">freopen</span>(<span class="str">&quot;bai1.inp&quot;</span>, <span class="str">&quot;r&quot;</span>, stdin);
+    <span class="fn">freopen</span>(<span class="str">&quot;bai1.out&quot;</span>, <span class="str">&quot;w&quot;</span>, stdout);
+
+    <span class="kw">long</span> <span class="kw">long</span> n, a, b, Ans = <span class="num">0</span>;
+    cin &gt;&gt; n &gt;&gt; a &gt;&gt; b;
+    <span class="kw">for</span> (<span class="kw">long</span> <span class="kw">long</span> x = <span class="num">1</span>; x &lt;= n; x++) {
+        <span class="kw">if</span> (x % a == <span class="num">0</span> &amp;&amp; x % b == <span class="num">0</span>) {
+            Ans++;
+        }
+    }
+    cout &lt;&lt; Ans &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</pre>
+</div><div class="card t-emerald" style="justify-content:space-between;"><div><h3 style="margin-bottom:6px;">Đánh giá & chuyển bước</h3><div class="step-list"><div class="step-item"><span class="step-num emerald">1</span><div class="step-txt">Độ phức tạp <span class='ic'>O(n)</span> — qua sạch khi <span class='m'>n ≤ 10⁶</span>.</div></div><div class="step-item"><span class="step-num rose">2</span><div class="step-txt">Lên Sub 2 (<span class='m'>n ≤ 10¹⁸</span>), vòng lặp cần ≈ <b>317 năm</b> → <b>TLE</b>!</div></div><div class="step-item"><span class="step-num amber">3</span><div class="step-txt">Buộc phải bỏ vòng lặp, tìm công thức đếm thẳng.</div></div></div></div></div></div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 1</span><span class="ftr-num">08 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 1" data-title="Sub 2: Câu hỏi gốc → LCM(a, b)">
+  <div class="top-bar amber"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 1</span><span class="kicker amber">SUB 2 · CÂU HỎI GỐC</span></div>
+    <span class="rail-mini">n ≤ 10¹⁸; a, b ≤ 10⁹</span>
+  </div>
+  <h2 class="title">Để 1 số chia hết cho cả a và b thì nó phải thỏa ĐK gì?</h2>
+  
+<div class="body">
+  <ul class="points amber">
+    <li>Số đó chia hết cho <span class="m">a</span> ⟺ nó là bội của <span class="m">a</span>.</li>
+    <li>Số đó chia hết cho <span class="m">b</span> ⟺ nó là bội của <span class="m">b</span>.</li>
+    <li>⇒ Số đó phải là <b>bội chung</b> của <span class="m">a</span> và <span class="m">b</span> — tức là <b>bội của <span class="ic ic-a">LCM(a, b)</span></b>!</li>
+  </ul>
+  <div class="big-formula">Đặt &nbsp; L = LCM(a, b) &nbsp;&nbsp;⟹&nbsp;&nbsp; x ⋮ a và x ⋮ b &nbsp;⟺&nbsp; <span class="hl">x ⋮ L</span></div>
+  <div class="callout amber">Câu hỏi này gộp 2 điều kiện rời thành <b>1 điều kiện duy nhất</b> — từ đó đếm thẳng không cần lặp!</div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 1</span><span class="ftr-num">09 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 1" data-title="Sub 2: Minh họa a = 4, b = 6">
+  <div class="top-bar amber"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 1</span><span class="kicker amber">SUB 2 · MINH HỌA</span></div>
+    <span class="rail-mini">Kiểm chứng LCM(4, 6) = 12</span>
+  </div>
+  <h2 class="title">Minh họa kiểm chứng với a = 4, b = 6</h2>
+  
+<div class="body">
+  <p class="lead">Tất cả các số vừa chia hết cho 4 vừa chia hết cho 6 đều là bội của <span class="ic">LCM(4, 6) = 12</span>:</p>
+  <div class="card" style="gap:14px;padding:24px 28px;">
+    <div class="mult-row"><span class="mult-lbl" style="color:#1e40af;">Bội của 4:</span>
+      <span class="m-chip a">4</span><span class="m-chip a">8</span><span class="m-chip both">12</span><span class="m-chip a">16</span><span class="m-chip a">20</span><span class="m-chip both">24</span><span class="m-chip a">28</span><span class="m-chip a">32</span><span class="m-chip both">36</span></div>
+    <div class="mult-row"><span class="mult-lbl" style="color:#92400e;">Bội của 6:</span>
+      <span class="m-chip b">6</span><span class="m-chip both">12</span><span class="m-chip b">18</span><span class="m-chip both">24</span><span class="m-chip b">30</span><span class="m-chip both">36</span></div>
+    <div class="mult-row" style="margin-top:6px;"><span class="mult-lbl" style="color:#065f46;">Bội chung:</span>
+      <span class="m-chip both">12</span><span style="font-weight:800;color:#059669;">(1·L)</span>
+      <span class="m-chip both">24</span><span style="font-weight:800;color:#059669;">(2·L)</span>
+      <span class="m-chip both">36</span><span style="font-weight:800;color:#059669;">(3·L) …</span></div>
+  </div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 1</span><span class="ftr-num">10 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 1" data-title="Mô phỏng: Đường đua bước nhảy">
+  <div class="top-bar amber"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 1</span><span class="kicker amber">SUB 2 · MÔ PHỎNG</span></div>
+    <span class="rail-mini">Chu kỳ L = LCM(a, b)</span>
+  </div>
+  <h2 class="title">Mô phỏng: Đường đua bước nhảy +a và +b</h2>
+  
+<div class="body top" style="gap:12px;">
+  <div class="sim-bar">
+    <span class="sim-lbl" id="s2Status">Nhấn "Nhảy tiếp" để xem chu kỳ gặp nhau.</span>
+    <div class="btn-row">
+      <button class="btn btn-light sel" onclick="s2Preset(4,6,36,this)">a=4, b=6 (≤36)</button>
+      <button class="btn btn-light" onclick="s2Preset(2,5,20,this)">a=2, b=5 (≤20)</button>
+      <button class="btn btn-light" onclick="s2Preset(3,5,30,this)">a=3, b=5 (≤30)</button>
+      <button class="btn btn-amber" onclick="s2Step()">Nhảy tiếp</button>
+      <button class="btn btn-emerald" id="s2PlayBtn" onclick="s2Toggle()">▶ Tự chạy</button>
+      <button class="btn btn-ghost" onclick="s2Reset()">Đặt lại</button>
+    </div>
+  </div>
+  <div class="card" style="flex:1;justify-content:center;gap:14px;">
+    <div class="track-row"><div class="track-lbl"><span style="color:var(--blue);" id="s2LblA">Người A (bước +4)</span><span class="ic ic-b" id="s2PosA">vị trí: 0</span></div><div class="track-rail" id="s2RowA"></div></div>
+    <div class="track-row"><div class="track-lbl"><span style="color:#b45309;" id="s2LblB">Người B (bước +6)</span><span class="ic ic-a" id="s2PosB">vị trí: 0</span></div><div class="track-rail" id="s2RowB"></div></div>
+    <div class="callout amber" style="margin-top:4px;display:flex;justify-content:space-between;align-items:center;">
+      <span id="s2Meet">Điểm gặp: <b>chưa có</b></span>
+      <span class="ic" style="background:#0f172a;color:#fde047;" id="s2Lcm">Chu kỳ gặp = lcm(4, 6) = 12</span>
+    </div>
+  </div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 1</span><span class="ftr-num">11 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 1" data-title="Sub 2: Công thức L và đặt a'">
+  <div class="top-bar amber"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 1</span><span class="kicker amber">SUB 2 · CÔNG THỨC L</span></div>
+    <span class="rail-mini">Chia trước, nhân sau</span>
+  </div>
+  <h2 class="title">Công thức tính L và tại sao nên đặt a' = a / GCD(a, b)?</h2>
+  
+<div class="grid-sim">
+  <div class="card" style="align-items:center;justify-content:center;">
+    <svg viewBox="0 0 560 300" width="100%" style="max-height:345px;">
+      <circle cx="220" cy="140" r="102" fill="#bfdbfe" fill-opacity="0.6" stroke="#2563eb" stroke-width="3"/>
+      <circle cx="340" cy="140" r="102" fill="#fde68a" fill-opacity="0.6" stroke="#d97706" stroke-width="3"/>
+      <text x="155" y="130" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="32" font-weight="800" fill="#1e3a8a">2</text>
+      <text x="155" y="158" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="14" font-weight="700" fill="#1e40af">a' = 4/2</text>
+      <text x="280" y="128" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="34" font-weight="800" fill="#047857">2</text>
+      <text x="280" y="156" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="800" fill="#065f46">PHẦN CHUNG</text>
+      <text x="280" y="176" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#065f46">(GCD = 2)</text>
+      <text x="405" y="130" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="32" font-weight="800" fill="#92400e">3</text>
+      <text x="405" y="158" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="14" font-weight="700" fill="#92400e">chỉ của 6</text>
+      <rect x="45" y="254" width="470" height="38" rx="10" fill="#0f172a"/>
+      <text x="280" y="279" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14.5" font-weight="800" fill="#fde047">L = (a · b) / GCD(a, b) = (a / GCD(a, b)) · b = a' · b</text>
+    </svg>
+  </div>
+  <div class="card t-amber" style="justify-content:center;gap:14px;">
+    <h3>Vì sao không viết <span class="ic">a * b / g</span>?</h3>
+    <div style="background:#0f172a;color:#fde047;border-radius:11px;padding:12px 14px;text-align:center;font-family:var(--mono);font-size:16px;font-weight:800;">
+      L = <span class="frac"><span class="num">a · b</span><span class="den">GCD(a, b)</span></span> = <span class="frac"><span class="num">a</span><span class="den">GCD(a, b)</span></span> · b = a' · b
+    </div>
+    <ul class="points compact amber">
+      <li>Nhân <span class="m">a · b</span> khiến phần chung (<span class="ic">GCD</span>) bị nhân 2 lần, nên phải chia bớt 1 lần.</li>
+      <li>Vì <span class="ic">GCD(a, b)</span> luôn chia hết <span class="m">a</span>, ta <b>chia trước</b> ra <span class="ic ic-a">a'</span> để số trung gian nhỏ nhất!</li>
+    </ul>
+  </div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 1</span><span class="ftr-num">12 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 1" data-title="Vì sao Euclid đúng? gcd(a, b) = gcd(b, a % b)">
+  <div class="top-bar amber"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 1</span><span class="kicker amber">SUB 2 · BẢN CHẤT EUCLID</span></div>
+    <span class="rail-mini">Chứng minh nhanh</span>
+  </div>
+  <h2 class="title">Vì sao gcd(a, b) lại bằng gcd(b, a % b)?</h2>
+  
+<div class="body">
+  <ul class="points amber">
+    <li>Viết phép chia có dư: <span class="ic">a = q · b + r</span> (với <span class="ic">r = a % b</span>, tức <span class="ic">r = a − q · b</span>).</li>
+    <li>Nếu số <span class="m">d</span> chia hết cho cả <b><span class="m">a</span></b> và <b><span class="m">b</span></b> thì <span class="m">d</span> chắc chắn chia hết cho <b><span class="m">a − q · b = r</span></b>!</li>
+    <li>Ngược lại, nếu <span class="m">d</span> chia hết cho cả <b><span class="m">b</span></b> và <b><span class="m">r</span></b> thì <span class="m">d</span> cũng chia hết cho <b><span class="m">q · b + r = a</span></b>!</li>
+  </ul>
+  <div class="big-formula sm">Ước chung của (a, b) = Ước chung của (b, a % b) &nbsp;⟹&nbsp; <span class="hl">GCD(a, b) = GCD(b, a % b)</span></div>
+  <div class="callout emerald">Vì <span class="ic">a % b &lt; b</span>, cặp số giảm rất nhanh — cứ 2 bước giảm ít nhất một nửa nên <span class="m">10<sup>18</sup></span> chỉ tốn ≈ <b>60 bước</b>!</div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 1</span><span class="ftr-num">13 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 1" data-title="Mô phỏng: Thuật toán Euclid">
+  <div class="top-bar amber"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 1</span><span class="kicker amber">SUB 2 · EUCLID</span></div>
+    <span class="rail-mini">gcd(a, b) = gcd(b, a % b)</span>
+  </div>
+  <h2 class="title">Tính nhanh GCD(a, b) bằng thuật toán Euclid</h2>
+  
+<div class="body top" style="gap:12px;">
+  <div class="sim-bar">
+    <span class="sim-lbl">Dùng sẵn <span class="ic" style="background:#334155;color:#4ade80;">std::gcd(a, b)</span> trong C++17 (chạy O(log min))</span>
+    <div class="btn-row">
+      <button class="btn btn-light sel" onclick="s3Run(48,18,this)">(48, 18)</button>
+      <button class="btn btn-light" onclick="s3Run(100,35,this)">(100, 35)</button>
+      <button class="btn btn-light" onclick="s3Run(1000000000,999999999,this)">(10⁹, 10⁹−1)</button>
+      <button class="btn btn-amber" onclick="s3Step()">+1 bước</button>
+      <button class="btn btn-ghost" onclick="s3All()">Chạy hết</button>
+    </div>
+  </div>
+  <div class="grid-sim">
+    <div class="card" style="overflow:auto;">
+      <table class="euc-table"><thead><tr><th>Bước</th><th>a</th><th>b</th><th>a % b</th><th>Thao tác</th></tr></thead><tbody id="s3Body"></tbody></table>
+    </div>
+    <div class="card t-amber" style="justify-content:space-between;">
+      <div>
+        <h3 style="margin-bottom:10px;">Kết quả</h3>
+        <div class="kv-box" style="margin-bottom:9px;"><span>Số bước</span><b id="s3Steps">0</b></div>
+        <div class="kv-box kv-ok" style="margin-bottom:9px;"><span>g = GCD(a, b)</span><b id="s3Gcd">—</b></div>
+        <div class="kv-box"><span>a' = a / g</span><b id="s3DivG">—</b></div>
+      </div>
+      <div class="callout emerald" style="margin-top:0;font-size:14.2px;">Cặp <span class="ic">(10⁹, 10⁹−1)</span> chỉ cần đúng 3 bước!</div>
+    </div>
+  </div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 1</span><span class="ftr-num">14 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 1" data-title="Sub 2: Đáp án ⌊n / L⌋">
+  <div class="top-bar amber"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 1</span><span class="kicker amber">SUB 2 · ĐẾM NHANH</span></div>
+    <span class="rail-mini">Ví dụ 1 & 2</span>
+  </div>
+  <h2 class="title">Đáp án: ⌊n / L⌋</h2>
+  
+<div class="body">
+  <div class="big-formula"><span class="eq-line">Đáp án = <span class="floor">⌊</span><span class="frac"><span class="num">n</span><span class="den">L</span></span><span class="floor">⌋</span> &nbsp;&nbsp;với&nbsp; L = <span class="frac"><span class="num">a</span><span class="den">GCD(a, b)</span></span> · b</span></div>
+  <p class="lead">Các bội dương của <span class="m">L</span> không vượt quá <span class="m">n</span> là <span class="m">1·L, 2·L, …, k·L ≤ n</span> ⇒ <span class="m">k = ⌊n / L⌋</span>.</p>
+  <table class="clean" style="font-size:17px;">
+    <thead><tr><th>Bước</th><th>Ví dụ 1: n=20, a=2, b=5</th><th>Ví dụ 2: n=10, a=4, b=6</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ic">g = GCD(a, b)</span></td><td>1</td><td>2</td></tr>
+      <tr><td><span class="ic">a' = a / g</span></td><td>2</td><td>2</td></tr>
+      <tr><td><span class="ic">L = a' * b</span></td><td>10</td><td>12</td></tr>
+      <tr class="hi-row"><td><span class="ic">Ans = ⌊n / L⌋</span></td><td>20 / 10 = <b>2</b></td><td>10 / 12 = <b>0</b></td></tr>
+    </tbody>
+  </table>
+  <div class="callout amber" style="margin-top:16px;">Với Sub 2 (<span class="m">a, b ≤ 10⁹</span>), <span class="ic">L ≤ 10¹⁸ &lt; 9,22 × 10¹⁸</span> nên phép nhân <span class="ic">a' * b</span> hoàn toàn an toàn trong <span class="ic">long long</span>!</div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 1</span><span class="ftr-num">15 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 1" data-title="Sub 2 → Sub 3: Nhưng a, b ≤ 10¹⁸!">
+  <div class="top-bar rose"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 1</span><span class="kicker rose">SUB 2 → SUB 3</span></div>
+    <span class="rail-mini">∃ a, b: gcd(a, b) = 1</span>
+  </div>
+  <h2 class="title">Subtask 3: Điều gì xảy ra khi a, b ≤ 10¹⁸?</h2>
+  
+<div class="body">
+  <div class="q-hero rose"><small>Điểm bùng nổ ở Subtask 3</small><b>Nhưng:</b> <span class="m">a, b ≤ 10¹⁸</span>, mà tồn tại cặp <span class="m">a, b</span> có <b><span class="ic">gcd(a, b) = 1</span></b> (ví dụ <span class="ic">a = 10¹⁸, b = 10¹⁸ − 1</span>)!</div>
+  <ul class="points rose">
+    <li>Khi đó <span class="ic">a' = a / 1 = 10¹⁸</span>, nên <span class="ic">a' · b ≈ 10³⁶</span> (<b>37 chữ số</b>!).</li>
+    <li>Cả <span class="ic">long long</span> (19 chữ số) lẫn <span class="ic">unsigned long long</span> (20 chữ số) đều <b>tràn ngay lập tức</b>.</li>
+    <li><b>Nhận xét (NX):</b> <b>Nếu <span class="ic">a' · b &gt; n</span> → chắc chắn không có bội nào ≤ n → in ra <span class="ic">0</span>!</b></li>
+  </ul>
+  <div class="big-formula"><span class="eq-line">Tránh nhân trước khi kiểm tra:&nbsp; <span class="red">a' · b &gt; n</span> &nbsp;⟺&nbsp; <span class="grn">a' &gt; <span class="floor">⌊</span><span class="frac"><span class="num">n</span><span class="den">b</span></span><span class="floor">⌋</span></span></span></div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 1</span><span class="ftr-num">16 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 1" data-title="Mô phỏng: Tràn số 64-bit">
+  <div class="top-bar rose"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 1</span><span class="kicker rose">SUB 3 · MÔ PHỎNG</span></div>
+    <span class="rail-mini">Kiểm chứng bằng BigInt</span>
+  </div>
+  <h2 class="title">Mô phỏng: Tràn 64-bit & kiểm tra a' > n / b</h2>
+  
+<div class="body top" style="gap:12px;">
+  <div class="sim-bar">
+    <span class="sim-lbl">Chọn test bẫy hoặc tự nhập:</span>
+    <div class="btn-row">
+      <button class="btn btn-light" onclick="s4Set('20','2','5')">An toàn</button>
+      <button class="btn btn-light" onclick="s4Set('1000000000000000000','1000000000','999999999')">Sát biên Sub 2</button>
+      <button class="btn btn-amber" onclick="s4Set('1000000000000000000','10000000000','1000000007')">Tràn long long</button>
+      <button class="btn btn-rose" onclick="s4Set('1000000000000000000','1000000000000000000','999999999999999999')">Bẫy 10¹⁸</button>
+    </div>
+  </div>
+  <div class="card" style="gap:13px;flex:1;">
+    <div class="lab-inputs">
+      <div class="field"><label>n</label><input id="s4N" value="1000000000000000000" /></div>
+      <div class="field"><label>a</label><input id="s4A" value="1000000000000000000" /></div>
+      <div class="field"><label>b</label><input id="s4B" value="999999999999999999" /></div>
+      <button class="btn btn-blue" onclick="s4Run()">Kiểm tra</button>
+    </div>
+    <div class="meter-group">
+      <div class="meter-row"><div class="meter-head"><span>long long max (19 chữ số)</span><span>52%</span></div><div class="meter-bg"><div class="meter-fill" style="width:52%;background:#3b82f6;"></div></div></div>
+      <div class="meter-row"><div class="meter-head"><span>unsigned long long max (20 chữ số)</span><span>55%</span></div><div class="meter-bg"><div class="meter-fill" style="width:55%;background:#0891b2;"></div></div></div>
+      <div class="meter-row"><div class="meter-head"><span id="s4ProdLbl">a' × b</span><span id="s4Digits">36 chữ số</span></div><div class="meter-bg"><div class="meter-fill" id="s4Bar" style="width:100%;background:#e11d48;"></div></div></div>
+    </div>
+    <div class="cols-3" style="gap:12px;">
+      <div class="kv-box kv-no" style="flex-direction:column;align-items:flex-start;gap:3px;"><span style="font-size:11px;">Nếu cứ nhân (unsigned 64-bit)</span><b id="s4Wrap" style="font-size:13.5px;word-break:break-all;">—</b></div>
+      <div class="kv-box" id="s4CheckBox" style="flex-direction:column;align-items:flex-start;gap:3px;"><span style="font-size:11px;">Kiểm tra: a' &gt; n / b ?</span><b id="s4Check" style="font-size:14px;">—</b></div>
+      <div class="kv-box kv-ok" style="flex-direction:column;align-items:flex-start;gap:3px;"><span style="font-size:11px;">Đáp án đúng</span><b id="s4Ans" style="font-size:20px;">0</b></div>
+    </div>
+  </div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 1</span><span class="ftr-num">17 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 1" data-title="Code Full AC bai1.cpp">
+  <div class="top-bar emerald"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 1</span><span class="kicker emerald">BÀI 1 · CODE FULL</span></div>
+    <span class="rail-mini">O(log min) · O(1)</span>
+  </div>
+  <h2 class="title">Code hoàn chỉnh Bài 1 (6,0 điểm)</h2>
+  <div class="grid-code"><div class="code-box">
+  <div class="code-hdr">
+    <div class="leds"><span></span><span></span><span></span></div>
+    <span class="code-name">bai1.cpp</span><span class="code-tag">40/40 AC</span>
+    <button class="copy-btn" data-full="bai1_full" onclick="copyCode(this)">Chép full</button>
+  </div>
+  <pre class="code"><span class="dir">#include</span> <span class="str">&lt;bits/stdc++.h&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> std;
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    ios::<span class="fn">sync_with_stdio</span>(<span class="num">0</span>);
+    cin.<span class="fn">tie</span>(<span class="num">0</span>);
+    <span class="fn">freopen</span>(<span class="str">&quot;bai1.inp&quot;</span>, <span class="str">&quot;r&quot;</span>, stdin);
+    <span class="fn">freopen</span>(<span class="str">&quot;bai1.out&quot;</span>, <span class="str">&quot;w&quot;</span>, stdout);
+
+    <span class="kw">long</span> <span class="kw">long</span> n, a, b;
+    cin &gt;&gt; n &gt;&gt; a &gt;&gt; b;
+    <span class="kw">long</span> <span class="kw">long</span> g = std::<span class="fn">gcd</span>(a, b);
+    <span class="kw">long</span> <span class="kw">long</span> a1 = a / g;
+    <span class="kw">if</span> (a1 &gt; n / b) {
+        cout &lt;&lt; <span class="num">0</span> &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    } <span class="kw">else</span> {
+        <span class="kw">long</span> <span class="kw">long</span> L = a1 * b;
+        cout &lt;&lt; (n / L) &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    }
+    <span class="kw">return</span> <span class="num">0</span>;
+}</pre>
+</div><div class="card t-rose" style="justify-content:space-between;"><div><h3 style="margin-bottom:6px;">3 bẫy cần tránh</h3><div class="step-list"><div class="step-item"><span class="step-num rose">1</span><div class="step-txt">Dùng <span class='ic'>int</span> 32-bit → tràn ngay khi đọc <span class='m'>10¹⁸</span>.</div></div><div class="step-item"><span class="step-num rose">2</span><div class="step-txt">Dùng <span class='ic'>unsigned long long</span> nhân thẳng → quay vòng mod 2⁶⁴ ra số ảo rất lớn.</div></div><div class="step-item"><span class="step-num amber">3</span><div class="step-txt">Dùng <span class='ic'>double</span> để so sánh → sai số khi <span class='m'>n = L − 1 ≈ 10¹⁸</span>.</div></div></div></div></div></div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 1</span><span class="ftr-num">18 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 2" data-title="Đề bài & giải thích yêu cầu">
+  <div class="top-bar cyan"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 2</span><span class="kicker cyan">BÀI 2 · HIỂU ĐỀ</span></div>
+    <span class="rail-mini">5,0 điểm · 1,0s · bai2.inp/.out</span>
+  </div>
+  <h2 class="title">Bài 2: Xâu cân bằng — Hiểu rõ đề bài</h2>
+  
+<div class="body">
+  <ul class="points cyan">
+    <li>Cho một xâu <span class="m">S</span> (<span class="m">1 ≤ |S| ≤ 10⁵</span>) gồm các chữ cái Latin (in hoa <b>A–Z</b>, in thường <b>a–z</b>) và chữ số (<b>0–9</b>).</li>
+    <li><b>Xâu con liên tiếp:</b> Là một đoạn các ký tự đứng liền nhau từ vị trí <span class="m">l</span> đến <span class="m">r</span> (<span class="m">1 ≤ l ≤ r ≤ |S|</span>), không được bỏ cách ký tự ở giữa.</li>
+    <li><b>Cân bằng:</b> Số lượng chữ cái trong đoạn đó <b>bằng đúng</b> số lượng chữ số trong đoạn đó.</li>
+    <li><b>Yêu cầu:</b> In độ dài đoạn cân bằng dài nhất (nếu không tồn tại đoạn khác rỗng nào thì in <span class="ic">0</span>).</li>
+  </ul>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 2</span><span class="ftr-num">19 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 2" data-title="Ví dụ mẫu & lộ trình">
+  <div class="top-bar cyan"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 2</span><span class="kicker cyan">BÀI 2 · LỘ TRÌNH</span></div>
+    <span class="rail-mini">3 subtask</span>
+  </div>
+  <h2 class="title">Ví dụ mẫu & lộ trình 3 Subtask</h2>
+  
+<div class="body" style="gap:16px;">
+  <table class="clean" style="font-size:16.8px;">
+    <thead><tr><th>bai2.inp</th><th>bai2.out</th><th>Giải thích</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ic">AbCde56f7</span></td><td><b style="color:var(--emerald);font-family:var(--mono);font-size:22px;">6</b></td><td>Đoạn liên tiếp <span class="ic ic-g">"de56f7"</span> có 3 chữ (d, e, f) và 3 số (5, 6, 7). Chữ hoa <span class="ic">A, C</span> vẫn tính là chữ cái!</td></tr>
+      <tr><td><span class="ic">abcdef</span></td><td><b style="color:var(--rose);font-family:var(--mono);font-size:22px;">0</b></td><td>Toàn chữ cái (0 chữ số) nên không có đoạn cân bằng khác rỗng nào.</td></tr>
+    </tbody>
+  </table>
+  <div class="cols-3">
+    <div class="card t-emerald"><span class="badge b-emerald">SUB 1 · 40% (2,0đ)</span><h3>|S| ≤ 200</h3><p>Thử mọi đoạn <span class="ic">[l, r]</span>, đếm lại từ đầu (<span class="ic">O(N³)</span>).</p></div>
+    <div class="card t-amber"><span class="badge b-amber">SUB 2 · 30% (1,5đ)</span><h3>|S| ≤ 5.000</h3><p>Cộng dồn 2 biến đếm khi kéo dài <span class="ic">r</span> (<span class="ic">O(N²)</span>).</p></div>
+    <div class="card t-cyan"><span class="badge b-cyan">SUB 3 · 30% (1,5đ)</span><h3>|S| ≤ 10⁵</h3><p><span class="ic">cnt0, cnt1</span> → <span class="ic">val = cnt0 − cnt1</span> → <span class="ic">First[]</span> (<span class="ic">O(N)</span>).</p></div>
+  </div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 2</span><span class="ftr-num">20 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 2" data-title="Sub 1: Duyệt mọi đoạn O(N³)">
+  <div class="top-bar emerald"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 2</span><span class="kicker emerald">SUB 1 · CODE</span></div>
+    <span class="rail-mini">|S| ≤ 200 · 40% điểm</span>
+  </div>
+  <h2 class="title">Subtask 1: Cách cơ bản nhất — thử mọi đoạn [l, r]</h2>
+  <div class="grid-code"><div class="code-box">
+  <div class="code-hdr">
+    <div class="leds"><span></span><span></span><span></span></div>
+    <span class="code-name">bai2_sub1.cpp</span><span class="code-tag">40% điểm</span>
+    <button class="copy-btn" onclick="copyCode(this)">Sao chép</button>
+  </div>
+  <pre class="code"><span class="kw">string</span> s; cin &gt;&gt; s;
+<span class="kw">int</span> n = (<span class="kw">int</span>)s.<span class="fn">size</span>(), Ans = <span class="num">0</span>;
+s = <span class="str">&#x27; &#x27;</span> + s;
+<span class="kw">for</span> (<span class="kw">int</span> l = <span class="num">1</span>; l &lt;= n; l++) {
+    <span class="kw">for</span> (<span class="kw">int</span> r = l; r &lt;= n; r++) {
+        <span class="kw">int</span> chu = <span class="num">0</span>, so = <span class="num">0</span>;
+        <span class="kw">for</span> (<span class="kw">int</span> i = l; i &lt;= r; i++) {
+            <span class="kw">if</span> (s[i] &gt;= <span class="str">&#x27;0&#x27;</span> &amp;&amp; s[i] &lt;= <span class="str">&#x27;9&#x27;</span>) so++;
+            <span class="kw">else</span> chu++;
+        }
+        <span class="kw">if</span> (chu == so) Ans = <span class="fn">max</span>(Ans, r - l + <span class="num">1</span>);
+    }
+}
+cout &lt;&lt; Ans &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;</pre>
+</div><div class="card t-emerald" style="justify-content:space-between;"><div><h3 style="margin-bottom:6px;">Đánh giá & đặt vấn đề</h3><div class="step-list"><div class="step-item"><span class="step-num emerald">1</span><div class="step-txt">Với <span class='m'>N = 200</span>, tổng số phép lặp ≈ <span class='m'>N³/6 ≈ 1,3 × 10⁶</span> → chạy rất nhanh.</div></div><div class="step-item"><span class="step-num rose">2</span><div class="step-txt"><b>Đặt vấn đề lên Sub 2 (<span class='m'>N = 5.000</span>):</b> <span class='m'>5000³/6 ≈ 2 × 10¹⁰</span> → chắc chắn <b>TLE</b>!</div></div><div class="step-item"><span class="step-num amber">3</span><div class="step-txt">Vòng lặp thứ 3 đang bị phí: khi tăng <span class='m'>r</span> lên <span class='m'>r + 1</span>, ta không cần đếm lại cả đoạn cũ <span class='ic'>[l, r]</span>!</div></div></div></div></div></div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 2</span><span class="ftr-num">21 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 2" data-title="Sub 2: Bỏ vòng lặp thứ 3 O(N²)">
+  <div class="top-bar amber"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 2</span><span class="kicker amber">SUB 2 · CODE</span></div>
+    <span class="rail-mini">|S| ≤ 5.000 · 70% điểm</span>
+  </div>
+  <h2 class="title">Subtask 2: Giữ biến đếm cộng dồn khi kéo dài r</h2>
+  <div class="grid-code"><div class="code-box">
+  <div class="code-hdr">
+    <div class="leds"><span></span><span></span><span></span></div>
+    <span class="code-name">bai2_sub2.cpp</span><span class="code-tag">70% điểm</span>
+    <button class="copy-btn" onclick="copyCode(this)">Sao chép</button>
+  </div>
+  <pre class="code"><span class="kw">string</span> s; cin &gt;&gt; s;
+<span class="kw">int</span> n = (<span class="kw">int</span>)s.<span class="fn">size</span>(), Ans = <span class="num">0</span>;
+s = <span class="str">&#x27; &#x27;</span> + s;
+<span class="kw">for</span> (<span class="kw">int</span> l = <span class="num">1</span>; l &lt;= n; l++) {
+    <span class="kw">int</span> chu = <span class="num">0</span>, so = <span class="num">0</span>;
+    <span class="kw">for</span> (<span class="kw">int</span> r = l; r &lt;= n; r++) {
+        <span class="kw">if</span> (s[r] &gt;= <span class="str">&#x27;0&#x27;</span> &amp;&amp; s[r] &lt;= <span class="str">&#x27;9&#x27;</span>) so++;
+        <span class="kw">else</span> chu++;
+        <span class="kw">if</span> (chu == so) Ans = <span class="fn">max</span>(Ans, r - l + <span class="num">1</span>);
+    }
+}
+cout &lt;&lt; Ans &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;</pre>
+</div><div class="card t-amber" style="justify-content:space-between;"><div><h3 style="margin-bottom:6px;">Đánh giá & đặt vấn đề</h3><div class="step-list"><div class="step-item"><span class="step-num amber">1</span><div class="step-txt">Với <span class='m'>N = 5.000</span>, số phép ≈ <span class='m'>N²/2 ≈ 1,25 × 10⁷</span> → qua sạch trong 1,0s.</div></div><div class="step-item"><span class="step-num rose">2</span><div class="step-txt"><b>Đặt vấn đề lên Sub 3 (<span class='m'>N = 10⁵</span>):</b> <span class='m'>(10⁵)²/2 = 5 × 10⁹</span> → lại <b>TLE</b>!</div></div><div class="step-item"><span class="step-num cyan">3</span><div class="step-txt">Ta phải bỏ hẳn vòng lặp <span class='m'>l</span>: chỉ quét xâu <b>1 lần duy nhất (O(N))</b>!</div></div></div></div></div></div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 2</span><span class="ftr-num">22 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 2" data-title="Sub 3: Đặt cnt0 và cnt1">
+  <div class="top-bar cyan"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 2</span><span class="kicker cyan">SUB 3 · BƯỚC 1/5</span></div>
+    <span class="rail-mini">Đánh số 1-based</span>
+  </div>
+  <h2 class="title">Gọi mảng đếm tiền tố cnt0[i] và cnt1[i]</h2>
+  
+<div class="body">
+  <div class="q-hero cyan"><small>Bắt đầu thẳng từ câu chữ của đề</small>Một đoạn <span class="ic">[l, r]</span> cân bằng khi: <b>số lượng chữ cái = số lượng chữ số</b>.</div>
+  <ul class="points cyan">
+    <li>Đánh số xâu từ <b>1 đến n</b> (1-based). Gọi:
+      <br>① <span class="ic ic-b">cnt0[i]</span> = số lượng <b>chữ cái</b> trong khoảng <span class="m">1 → i</span>.
+      <br>② <span class="ic ic-a">cnt1[i]</span> = số lượng <b>chữ số</b> trong khoảng <span class="m">1 → i</span>.</li>
+    <li>Khi đó, trong đoạn <span class="ic">[l, r]</span> (trừ phần đứng trước <span class="m">l</span> là <span class="ic">[1, l − 1]</span>):
+      <br>– Số chữ cái = <span class="ic">cnt0[r] − cnt0[l − 1]</span>
+      <br>– Số chữ số = <span class="ic">cnt1[r] − cnt1[l − 1]</span></li>
+  </ul>
+  <div class="card" style="margin-top:14px;padding:13px 20px;align-items:center;">
+    <svg viewBox="0 0 680 78" width="100%" style="max-height:78px;">
+      <rect x="20" y="14" width="240" height="32" rx="7" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+      <text x="140" y="35" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800" fill="#475569">bỏ đoạn [1 .. l−1]</text>
+      <rect x="266" y="14" width="394" height="32" rx="7" fill="#ecfeff" stroke="#0891b2" stroke-width="2.5"/>
+      <text x="463" y="35" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#155e75">giữ đoạn [l .. r]  =  [1..r] − [1..l−1]</text>
+      <text x="20" y="66" font-family="JetBrains Mono, monospace" font-size="12" fill="#64748b">1</text>
+      <text x="255" y="66" font-family="JetBrains Mono, monospace" font-size="12" fill="#64748b">l−1</text>
+      <text x="275" y="66" font-family="JetBrains Mono, monospace" font-size="12" fill="#0891b2" font-weight="800">l</text>
+      <text x="652" y="66" font-family="JetBrains Mono, monospace" font-size="12" fill="#0891b2" font-weight="800">r</text>
+    </svg>
+  </div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 2</span><span class="ftr-num">23 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 2" data-title="Sub 3: Biến đổi đại số → val[i]">
+  <div class="top-bar cyan"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 2</span><span class="kicker cyan">SUB 3 · BƯỚC 2/5</span></div>
+    <span class="rail-mini">Chuyển vế gom r và l−1</span>
+  </div>
+  <h2 class="title">Chuyển vế để tách riêng đầu r và đầu l − 1</h2>
+  
+<div class="body">
+  <div class="big-formula sm" style="text-align:left;padding:22px 30px;line-height:1.7;">
+    <span class="sky">cnt0[r] − cnt0[l − 1] = cnt1[r] − cnt1[l − 1]</span><br>
+    ⟺ &nbsp; cnt0[r] − cnt1[r] = cnt0[l − 1] − cnt1[l − 1]<br>
+    <span class="hl">Đặt &nbsp; val[i] = cnt0[i] − cnt1[i]</span><br>
+    ⟺ &nbsp; <span class="grn">val[r] = val[l − 1]</span>
+  </div>
+  <div class="callout cyan" style="margin-top:16px;"><b>Tại sao biến đổi này thần kỳ?</b> Vì nó gom toàn bộ phần phụ thuộc <b>r</b> sang một vế, và <b>l − 1</b> sang một vế! Bài toán chỉ còn: <b>tìm đoạn [L, R] dài nhất sao cho <span class="ic">val[R] = val[L − 1]</span></b>.</div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 2</span><span class="ftr-num">24 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 2" data-title="Sub 3: Vì sao cần First[i]?">
+  <div class="top-bar cyan"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 2</span><span class="kicker cyan">SUB 3 · BƯỚC 3/5</span></div>
+    <span class="rail-mini">Lưu vị trí xuất hiện đầu tiên</span>
+  </div>
+  <h2 class="title">Làm sao tìm L nhỏ nhất có val[L − 1] = val[i] trong O(1)?</h2>
+  
+<div class="body">
+  <ul class="points cyan">
+    <li>Nếu tại mỗi <span class="m">i</span> ta lại chạy ngược tìm <span class="m">l</span> thỏa <span class="ic">val[l − 1] == val[i]</span> thì vẫn mất <b>O(N²)</b>.</li>
+    <li>Ta muốn độ dài <span class="ic">i − (l − 1)</span> <b>lớn nhất</b> ⟺ vị trí <span class="ic">l − 1</span> phải <b>nhỏ nhất</b> (xa nhất về bên trái)!</li>
+    <li>Gọi <span class="ic ic-g">First[x]</span> = <b>vị trí đầu tiên</b> mà giá trị <span class="ic">val = x</span> xuất hiện.</li>
+  </ul>
+  <div class="big-formula">Ans = max(Ans, &nbsp; <span class="hl">i − First[val[i]]</span>)</div>
+  <div class="callout amber"><b>Tuyệt đối KHÔNG ghi đè <span class="ic">First[val[i]]</span></b> khi gặp lại giá trị cũ — ghi đè sẽ làm mất vị trí xa nhất!</div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 2</span><span class="ftr-num">25 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 2" data-title="Sub 3: 2 chi tiết biên cực quan trọng">
+  <div class="top-bar cyan"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 2</span><span class="kicker cyan">SUB 3 · BƯỚC 4/5</span></div>
+    <span class="rail-mini">First[0] = 0 & offset = n</span>
+  </div>
+  <h2 class="title">Hai chi tiết biên trước khi viết code</h2>
+  
+<div class="body"><div class="cols-2">
+  <div class="card t-cyan">
+    <span class="badge b-cyan">CHI TIẾT 1 · First[0] = 0</span>
+    <h3>Đoạn bắt đầu ngay từ i = 1</h3>
+    <p>Vì ta đánh số 1-based, khi xét đoạn <span class="ic">[1, r]</span> thì <span class="ic">l − 1 = 0</span> và <span class="ic">val[0] = cnt0[0] − cnt1[0] = 0</span>. Nên trước vòng lặp bắt buộc khởi tạo <b><span class="ic ic-g">First[0] = 0</span></b>!</p>
+  </div>
+  <div class="card t-amber">
+    <span class="badge b-amber">CHI TIẾT 2 · offset = n</span>
+    <h3>val[i] có thể mang giá trị âm!</h3>
+    <p>Vì <span class="ic">cnt0[i] − cnt1[i]</span> nằm trong <span class="m">[−n, +n]</span>, mà mảng C++ không có chỉ số âm. Ta cộng thêm <b><span class="ic ic-a">offset = n</span></b> để dịch về <span class="m">[0, 2n]</span> (chạy O(N) chuẩn).</p>
+  </div>
+</div></div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 2</span><span class="ftr-num">26 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 2" data-title="Chạy tay bảng cnt0, cnt1, val, First[]">
+  <div class="top-bar cyan"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 2</span><span class="kicker cyan">SUB 3 · CHẠY TAY</span></div>
+    <span class="rail-mini">S = "AbCde56f7" (1-based)</span>
+  </div>
+  <h2 class="title">Chạy tay chi tiết trên "AbCde56f7" (i = 0 → 9)</h2>
+  
+<div class="body">
+  <table class="clean" style="font-size:13.8px;text-align:center;">
+    <thead><tr><th>i</th><th>s[i]</th><th>cnt0</th><th>cnt1</th><th>val = cnt0−cnt1</th><th>First[val] (trước/sau)</th><th>Đoạn &amp; Ans</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>—</td><td>0</td><td>0</td><td>0</td><td>khởi tạo <b>First[0]=0</b></td><td>Ans = 0</td></tr>
+      <tr><td>1..3</td><td>A, b, C</td><td>1, 2, 3</td><td>0</td><td>1, 2, 3</td><td>First[1]=1, First[2]=2, First[3]=3</td><td>Ans = 0</td></tr>
+      <tr><td>4, 5</td><td>d, e</td><td>4, 5</td><td>0</td><td>4, 5</td><td>First[4]=4, First[5]=5</td><td>Ans = 0</td></tr>
+      <tr><td>6</td><td>'5'</td><td>5</td><td>1</td><td><b>4</b></td><td>đã có First[4]=4</td><td>[5..6] dài 2 → Ans=2</td></tr>
+      <tr><td>7</td><td>'6'</td><td>5</td><td>2</td><td><b>3</b></td><td>đã có First[3]=3</td><td>[4..7] dài 4 → Ans=4</td></tr>
+      <tr><td>8</td><td>'f'</td><td>6</td><td>2</td><td><b>4</b></td><td>đã có First[4]=4 (không ghi đè!)</td><td>[5..8] dài 4 → Ans=4</td></tr>
+      <tr class="hi-row"><td>9</td><td>'7'</td><td>6</td><td>3</td><td><b>3</b></td><td>đã có First[3]=3</td><td>[4..9] = "de56f7" → <b>Ans=6</b></td></tr>
+    </tbody>
+  </table>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 2</span><span class="ftr-num">27 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 2" data-title="Mô phỏng: cnt0, cnt1, val & First">
+  <div class="top-bar cyan"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 2</span><span class="kicker cyan">SUB 3 · MÔ PHỎNG</span></div>
+    <span class="rail-mini">AbCde56f7 (1-based)</span>
+  </div>
+  <h2 class="title">Mô phỏng: Quét cnt0 / cnt1 / val trên "AbCde56f7"</h2>
+  
+<div class="body top" style="gap:12px;">
+  <div class="sim-bar">
+    <span class="sim-lbl">Khởi tạo: <span class="ic" style="background:#334155;color:#fde047;">First[0] = 0</span> · Trên mỗi ô hiện <span class="ic" style="background:#334155;color:#38bdf8;">cnt0 / cnt1</span> và <span class="ic" style="background:#334155;color:#4ade80;">val</span></span>
+    <div class="btn-row">
+      <button class="btn btn-amber" onclick="b2Step()">+1 ký tự</button>
+      <button class="btn btn-cyan" onclick="b2All()">Chạy hết</button>
+      <button class="btn btn-ghost" onclick="b2Reset()">Đặt lại</button>
+    </div>
+  </div>
+  <div class="card" style="gap:14px;flex:1;justify-content:center;">
+    <div class="b2-strip" id="b2Strip"></div>
+    <div class="callout cyan" style="margin-top:2px;font-size:15px;" id="b2Msg">Nhấn "+1 ký tự" để bắt đầu.</div>
+    <div style="display:grid;grid-template-columns:1fr 190px;gap:14px;align-items:stretch;">
+      <div class="kv-box" style="flex-direction:column;align-items:flex-start;gap:4px;">
+        <span style="font-size:11.5px;color:var(--muted);">Bảng First[] đã lưu:</span>
+        <div id="b2Map" style="font-size:12.8px;font-weight:600;color:#0f172a;line-height:1.5;"></div>
+      </div>
+      <div class="ans-tile"><small>Ans (DÀI NHẤT)</small><b id="b2Best">0</b></div>
+    </div>
+  </div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 2</span><span class="ftr-num">28 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 2" data-title="Code Full AC bai2.cpp">
+  <div class="top-bar emerald"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 2</span><span class="kicker emerald">BÀI 2 · CODE FULL</span></div>
+    <span class="rail-mini">O(N) · O(N)</span>
+  </div>
+  <h2 class="title">Code hoàn chỉnh Bài 2 (5,0 điểm)</h2>
+  <div class="grid-code"><div class="code-box">
+  <div class="code-hdr">
+    <div class="leds"><span></span><span></span><span></span></div>
+    <span class="code-name">bai2.cpp</span><span class="code-tag">40/40 AC</span>
+    <button class="copy-btn" data-full="bai2_full" onclick="copyCode(this)">Chép full</button>
+  </div>
+  <pre class="code sm"><span class="dir">#include</span> <span class="str">&lt;bits/stdc++.h&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> std;
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    ios::<span class="fn">sync_with_stdio</span>(<span class="num">0</span>); cin.<span class="fn">tie</span>(<span class="num">0</span>);
+    <span class="fn">freopen</span>(<span class="str">&quot;bai2.inp&quot;</span>, <span class="str">&quot;r&quot;</span>, stdin);
+    <span class="fn">freopen</span>(<span class="str">&quot;bai2.out&quot;</span>, <span class="str">&quot;w&quot;</span>, stdout);
+
+    <span class="kw">string</span> s; cin &gt;&gt; s;
+    <span class="kw">int</span> n = (<span class="kw">int</span>)s.<span class="fn">size</span>();
+    s = <span class="str">&#x27; &#x27;</span> + s;
+    <span class="kw">int</span> offset = n;
+    <span class="kw">vector</span>&lt;<span class="kw">int</span>&gt; First(<span class="num">2</span> * n + <span class="num">1</span>, -<span class="num">1</span>);
+    First[<span class="num">0</span> + offset] = <span class="num">0</span>;
+
+    <span class="kw">int</span> cnt0 = <span class="num">0</span>, cnt1 = <span class="num">0</span>, Ans = <span class="num">0</span>;
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt;= n; i++) {
+        <span class="kw">if</span> (s[i] &gt;= <span class="str">&#x27;0&#x27;</span> &amp;&amp; s[i] &lt;= <span class="str">&#x27;9&#x27;</span>) cnt1++;
+        <span class="kw">else</span> cnt0++;
+        <span class="kw">int</span> val = cnt0 - cnt1;
+        <span class="kw">if</span> (First[val + offset] != -<span class="num">1</span>)
+            Ans = <span class="fn">max</span>(Ans, i - First[val + offset]);
+        <span class="kw">else</span>
+            First[val + offset] = i;
+    }
+    cout &lt;&lt; Ans &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</pre>
+</div><div class="card t-rose" style="justify-content:space-between;"><div><h3 style="margin-bottom:6px;">3 bẫy cần tránh</h3><div class="step-list"><div class="step-item"><span class="step-num rose">1</span><div class="step-txt">Quên <span class='ic'>First[0 + offset] = 0</span> → sót mọi đoạn cân bằng từ đầu xâu.</div></div><div class="step-item"><span class="step-num rose">2</span><div class="step-txt">Kiểm tra thiếu chữ in hoa <span class='ic'>A–Z</span> (kiểm tra chữ số <span class='ic'>'0'..'9'</span> là gọn nhất).</div></div><div class="step-item"><span class="step-num amber">3</span><div class="step-txt">Ghi đè <span class='ic'>First[val + offset]</span> khi đã tồn tại → mất đoạn dài nhất.</div></div></div></div></div></div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 2</span><span class="ftr-num">29 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 3" data-title="Đề bài & giải thích yêu cầu">
+  <div class="top-bar violet"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 3</span><span class="kicker violet">BÀI 3 · HIỂU ĐỀ</span></div>
+    <span class="rail-mini">4,0 điểm · 1,0s · bai3.inp/.out</span>
+  </div>
+  <h2 class="title">Bài 3: Đội tình nguyện viên — Hiểu rõ đề bài</h2>
+  
+<div class="body">
+  <ul class="points violet">
+    <li>Có <span class="m">n</span> tình nguyện viên; người thứ <span class="m">i</span> có thể tham gia tối đa <span class="m">a_i</span> ngày (<span class="m">1 ≤ a_i ≤ 10⁹</span>).</li>
+    <li>Mỗi ngày chiến dịch bắt buộc phải chọn <b>đúng <span class="m">k</span> người khác nhau</b> (một người chỉ được làm tối đa <b>1 ca/ngày</b>).</li>
+    <li>Đề có <span class="m">T ≤ 100</span> bộ test, đảm bảo tổng các giá trị <span class="m">n</span> không vượt quá <span class="m">10⁶</span>.</li>
+    <li><b>Yêu cầu:</b> Với mỗi bộ test, tính số ngày tối đa có thể tổ chức chiến dịch.</li>
+  </ul>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 3</span><span class="ftr-num">30 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 3" data-title="Ví dụ mẫu & lộ trình">
+  <div class="top-bar violet"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 3</span><span class="kicker violet">BÀI 3 · LỘ TRÌNH</span></div>
+    <span class="rail-mini">3 subtask</span>
+  </div>
+  <h2 class="title">Ví dụ mẫu & lộ trình 3 Subtask</h2>
+  
+<div class="body" style="gap:14px;">
+  <table class="clean" style="font-size:15.8px;">
+    <thead><tr><th>Test</th><th>n, k</th><th>Dãy a</th><th>KQ</th><th>Giải thích</th></tr></thead>
+    <tbody>
+      <tr><td>VD 1</td><td>4, 3</td><td><span class="ic">8 6 2 1</span></td><td><b>3</b></td><td>Lịch: {1,2,3}, {1,2,3}, {1,2,4}. Không được 4 ngày vì người 3, 4 chỉ góp tổng 3 ca.</td></tr>
+      <tr><td>VD 2</td><td>3, 2</td><td><span class="ic">10 1 2</span></td><td><b>3</b></td><td>Lịch: {1,2}, {1,3}, {1,3}.</td></tr>
+      <tr><td>VD 3</td><td>5, 5</td><td><span class="ic">7 2 9 4 6</span></td><td><b>2</b></td><td>Cần đủ cả 5 người mà người 2 chỉ làm tối đa 2 ngày.</td></tr>
+    </tbody>
+  </table>
+  <div class="cols-3">
+    <div class="card t-emerald"><span class="badge b-emerald">SUB 1 · 30% (1,2đ)</span><h3>T≤10; n, a_i ≤ 10³</h3><p>Mô phỏng từng ngày, chọn <span class="m">k</span> người lớn nhất.</p></div>
+    <div class="card t-amber"><span class="badge b-amber">SUB 2 · 30% (1,2đ)</span><h3>∑n ≤ 10⁴; a_i ≤ 10⁹</h3><p>Đổi câu hỏi sang CNP trên <span class="m">D</span>.</p></div>
+    <div class="card t-violet"><span class="badge b-violet">SUB 3 · 40% (1,6đ)</span><h3>∑n ≤ 10⁶; a_i ≤ 10⁹</h3><p>CNP tối ưu dừng sớm (early return).</p></div>
+  </div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 3</span><span class="ftr-num">31 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 3" data-title="Sub 1: Mô phỏng từng ngày">
+  <div class="top-bar emerald"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 3</span><span class="kicker emerald">SUB 1 · CODE</span></div>
+    <span class="rail-mini">T≤10; n, a_i ≤ 10³</span>
+  </div>
+  <h2 class="title">Subtask 1: Mô phỏng từng ngày làm việc</h2>
+  <div class="grid-code"><div class="code-box">
+  <div class="code-hdr">
+    <div class="leds"><span></span><span></span><span></span></div>
+    <span class="code-name">bai3_sub1.cpp</span><span class="code-tag">30% điểm</span>
+    <button class="copy-btn" onclick="copyCode(this)">Sao chép</button>
+  </div>
+  <pre class="code"><span class="kw">int</span> Ans = <span class="num">0</span>;
+<span class="kw">while</span> (true) {
+    <span class="fn">sort</span>(a.<span class="fn">begin</span>(), a.<span class="fn">end</span>(), <span class="kw">greater</span>&lt;<span class="kw">long</span> <span class="kw">long</span>&gt;());
+    <span class="kw">if</span> (a[k - <span class="num">1</span>] == <span class="num">0</span>) <span class="kw">break</span>;
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; k; i++) a[i]--;
+    Ans++;
+}
+cout &lt;&lt; Ans &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;</pre>
+</div><div class="card t-emerald" style="justify-content:space-between;"><div><h3 style="margin-bottom:6px;">Vì sao chọn k người lớn nhất?</h3><div class="step-list"><div class="step-item"><span class="step-num emerald">1</span><div class="step-txt">Giữ lại những người ít ngày hơn cho về sau sẽ dễ ghép đủ <span class='m'>k</span> người nhất.</div></div><div class="step-item"><span class="step-num emerald">2</span><div class="step-txt">Khi người lớn thứ <span class='m'>k</span> về 0 thì không còn đủ <span class='m'>k</span> người → dừng.</div></div><div class="step-item"><span class="step-num rose">3</span><div class="step-txt"><b>Đặt vấn đề lên Sub 2:</b> Với <span class='m'>a_i = 10⁹, k = 1</span>, đáp án lên tới <b>10¹⁵</b> → vòng lặp <span class='ic'>while</span> chạy không bao giờ xong!</div></div></div></div></div></div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 3</span><span class="ftr-num">32 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 3" data-title="Sub 2: Khi nào tổ chức được D ngày?">
+  <div class="top-bar violet"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 3</span><span class="kicker violet">SUB 2 · BƯỚC 1/4</span></div>
+    <span class="rail-mini">Biến bài toán tối ưu thành kiểm tra</span>
+  </div>
+  <h2 class="title">Đặt vấn đề: Khi nào thì tổ chức được D ngày?</h2>
+  
+<div class="body">
+  <ul class="points violet">
+    <li>Mỗi ngày cần <b><span class="m">k</span> lượt làm việc</b> ⇒ trong <span class="m">D</span> ngày ta cần lấp đầy <b><span class="m">k</span> cột cao <span class="m">D</span></b> (tổng cộng <b><span class="ic">k · D</span> lượt</b>).</li>
+    <li>Mỗi người chỉ làm <b>tối đa 1 ca/ngày</b> ⇒ trong <span class="m">D</span> ngày người thứ <span class="m">i</span> đóng góp tối đa <b><span class="ic">min(a<sub>i</sub>, D)</span> lượt</b> (phần cao hơn <span class="m">D</span> bị cắt bỏ!).</li>
+  </ul>
+  <div class="big-formula"><span class="eq-line"><span class="sigma"><span class="sup">n</span><span class="sym">∑</span><span class="sub">i = 1</span></span> min(a<sub>i</sub>, D) &nbsp;≥&nbsp; <span class="hl">k · D</span></span></div>
+  <div class="callout violet">Hiểu trực quan: Tổng phần xanh sau khi cắt trần <span class="m">D</span> phải đủ để <b>lấp đầy <span class="m">k</span> cột màu đỏ cao <span class="m">D</span></b> (tức <span class="m">k</span> cột đụng trần <span class="m">D</span>)!</div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 3</span><span class="ftr-num">33 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 3" data-title="Câu hỏi phản biện: có trùng ngày không?">
+  <div class="top-bar rose"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 3</span><span class="kicker rose">SUB 2 · BƯỚC 2/4</span></div>
+    <span class="rail-mini">Chứng minh xếp lịch</span>
+  </div>
+  <h2 class="title">Câu hỏi: Chọn như vậy thì 1 người có bị làm ≥ 2 lần / ngày không?</h2>
+  
+<div class="body">
+  <div class="q-hero rose"><small>Câu hỏi phản biện bắt buộc</small>Nếu tổng <span class="ic">∑ min(a_i, D) ≥ k · D</span>, liệu có cách xếp lịch sao cho <b>không người nào phải làm ≥ 2 ca trong cùng 1 ngày</b>?</div>
+  <div class="card t-emerald" style="padding:18px 24px;">
+    <h3 style="color:var(--emerald);margin-bottom:8px;">Trả lời: KHÔNG BAO GIỜ bị trùng!</h3>
+    <p style="margin-bottom:10px;">Cắt mỗi người còn <span class="ic">a_i' = min(a_i, D) ≤ D</span> ca. Điền lần lượt từng người dọc theo các cột ngày <b>1 → 2 → 3 → … → D</b> rồi quay vòng lại ngày 1 ở hàng dưới:</p>
+    <table class="clean" style="font-family:var(--mono);font-size:15px;text-align:center;">
+      <thead><tr><th style="text-align:center;">VD1 (a'=[3,3,2,1], k=3, D=3)</th><th style="text-align:center;">Ngày 1</th><th style="text-align:center;">Ngày 2</th><th style="text-align:center;">Ngày 3</th></tr></thead>
+      <tbody>
+        <tr><td><b>Hàng 1</b> (người 1: 3 ca)</td><td>người 1</td><td>người 1</td><td>người 1</td></tr>
+        <tr><td><b>Hàng 2</b> (người 2: 3 ca)</td><td>người 2</td><td>người 2</td><td>người 2</td></tr>
+        <tr><td><b>Hàng 3</b> (người 3: 2 ca, người 4: 1 ca)</td><td>người 3</td><td>người 3</td><td>người 4</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:10px;font-size:14.6px;">Nhìn dọc theo <b>từng cột ngày</b>: Ngày 1 có {1,2,3}, Ngày 2 có {1,2,3}, Ngày 3 có {1,2,4} — <b>KHÔNG ai xuất hiện 2 lần trong cùng 1 ngày!</b> Vì mỗi người có <span class="ic">a<sub>i</sub>' ≤ D</span> ca liên tiếp nên không bao giờ đi hết 1 vòng để đụng lại chính cột của mình.</p>
+  </div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 3</span><span class="ftr-num">34 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 3" data-title="Dùng CNP có được không?">
+  <div class="top-bar amber"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 3</span><span class="kicker amber">SUB 2 · BƯỚC 3/4</span></div>
+    <span class="rail-mini">Tính đơn điệu</span>
+  </div>
+  <h2 class="title">Câu hỏi: Dùng CNP (Chặt nhị phân) có được không?</h2>
+  
+<div class="body">
+  <ul class="points amber">
+    <li>Nếu tổ chức được <b><span class="m">D</span> ngày</b>, thì chắc chắn tổ chức được <b><span class="m">D − 1</span> ngày</b> (chỉ cần bỏ đi 1 ngày cuối!).</li>
+    <li>Ngược lại, nếu KHÔNG tổ chức được <span class="m">D</span> ngày, thì không bao giờ tổ chức được <span class="m">D + 1</span> ngày.</li>
+    <li>Hàm Đúng/Sai có dạng <b><span class="ic ic-g">Đ Đ Đ Đ</span> <span class="ic ic-r">S S S</span></b> ⇒ <b>Dùng CNP được!</b></li>
+  </ul>
+  <div class="callout amber"><b>Lưu ý:</b> Tỉ lệ <span class="ic">(∑ min(a_i, D)) / D</span> chỉ tăng khi <span class="m">D</span> giảm, nên ta tìm <span class="m">D</span> lớn nhất thỏa mãn.</div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 3</span><span class="ftr-num">35 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 3" data-title="Mô phỏng: Cắt cột & k cột đỏ cao D">
+  <div class="top-bar violet"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 3</span><span class="kicker violet">SUB 2 · MÔ PHỎNG</span></div>
+    <span class="rail-mini">VD1: [8, 6, 2, 1], k = 3</span>
+  </div>
+  <h2 class="title">Mô phỏng: Cắt ngang tại D so với k = 3 cột đỏ đụng trần D</h2>
+  
+<div class="body top" style="gap:12px;">
+  <div class="sim-bar">
+    <span class="sim-lbl">Chọn D cần kiểm tra (VD1: a = [8, 6, 2, 1], cần k = 3 cột đỏ cao D):</span>
+    <div class="btn-row">
+      <button class="btn btn-light" onclick="b3SetD(1,this)">D = 1</button>
+      <button class="btn btn-light" onclick="b3SetD(2,this)">D = 2</button>
+      <button class="btn btn-light sel" onclick="b3SetD(3,this)">D = 3</button>
+      <button class="btn btn-light" onclick="b3SetD(4,this)">D = 4</button>
+      <button class="btn btn-light" onclick="b3SetD(5,this)">D = 5</button>
+    </div>
+  </div>
+  <div class="grid-sim">
+    <div class="card" style="justify-content:flex-end;">
+      <div class="b3-bars" id="b3Bars">
+        <div class="b3-cap-line" id="b3CapLine"><span class="b3-cap-tag" id="b3CapTag">trần D = 3</span></div>
+      </div>
+      <div style="font-size:12.5px;color:var(--muted);margin-top:8px;">Trái: xanh lá = <span class="ic">min(a_i, D)</span>, sọc hồng = phần thừa bị cắt · Phải: <b>k = 3 cột đỏ đụng trần D</b> (mục tiêu cần lấp đầy).</div>
+    </div>
+    <div class="card" style="justify-content:center;gap:12px;">
+      <div class="kv-box"><span>∑ min(a_i, D)</span><b id="b3Sum">9</b></div>
+      <div class="kv-box"><span>k · D (3 cột đỏ)</span><b id="b3Need">9</b></div>
+      <div class="kv-box" id="b3Verdict"><span>Kết luận</span><b>—</b></div>
+      <div class="callout violet" style="margin-top:2px;font-size:14.2px;" id="b3Note"></div>
+    </div>
+  </div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 3</span><span class="ftr-num">36 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 3" data-title="Chạy tay CNP trên VD1">
+  <div class="top-bar amber"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 3</span><span class="kicker amber">SUB 2 · CHẠY TAY CNP</span></div>
+    <span class="rail-mini">VD1: total = 17, k = 3</span>
+  </div>
+  <h2 class="title">Chạy tay vòng lặp chặt nhị phân trên VD1</h2>
+  
+<div class="body">
+  <p class="lead">Ban đầu <span class="ic">l = 0</span>, <span class="ic">r = ⌊17 / 3⌋ = 5</span>. Vì tìm giá trị <b>lớn nhất</b> nên dùng <span class="ic">mid = ⌊(l + r + 1) / 2⌋</span>:</p>
+  <table class="clean" style="font-size:16px;">
+    <thead><tr><th>Lần lặp</th><th>[l, r]</th><th>mid</th><th><span class="sigma"><span class="sup">4</span><span class="sym">∑</span><span class="sub">i=1</span></span> min(a<sub>i</sub>, mid) so với k·mid</th><th>Cập nhật</th></tr></thead>
+    <tbody>
+      <tr class="hi-row"><td>1</td><td>[0, 5]</td><td><b>3</b></td><td>3 + 3 + 2 + 1 = <b>9 ≥ 9</b> (ĐÚNG)</td><td>l = 3</td></tr>
+      <tr class="bad-row"><td>2</td><td>[3, 5]</td><td><b>4</b></td><td>4 + 4 + 2 + 1 = <b>11 &lt; 12</b> (SAI)</td><td>r = 3</td></tr>
+    </tbody>
+  </table>
+  <div class="callout emerald" style="margin-top:16px;">Vòng lặp dừng khi <span class="ic">l == r == 3</span> → in đáp án <b>3</b>!</div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 3</span><span class="ftr-num">37 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 3" data-title="Chọn cận [l, r] & lên Sub 3">
+  <div class="top-bar amber"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 3</span><span class="kicker amber">SUB 2 → SUB 3</span></div>
+    <span class="rail-mini">Tránh tràn D * k & tối ưu tốc độ</span>
+  </div>
+  <h2 class="title">Chọn cận [l, r] an toàn & vì sao CNP qua luôn Sub 3?</h2>
+  
+<div class="body">
+  <div class="cols-3">
+    <div class="card t-rose"><span class="badge b-rose">SAI 1</span><h3>r = max(a_i)</h3><p>Sai khi <span class="ic">k = 1</span>! Đáp án bằng <span class="ic">total</span> (tới <b>10¹⁵</b>), vượt xa <span class="ic">max(a_i)</span>.</p></div>
+    <div class="card t-rose"><span class="badge b-rose">SAI 2</span><h3>r = 10¹⁸</h3><p>Khi <span class="ic">k = 5 × 10⁵</span>, tích <span class="ic">D * k</span> bị tràn 64-bit trong <span class="ic">check</span>!</p></div>
+    <div class="card t-emerald"><span class="badge b-emerald">CHUẨN</span><h3>r = total / k</h3><p>Vừa đúng biên <span class="ic">k = 1</span>, vừa đảm bảo <span class="ic">D * k ≤ total ≤ 10¹⁵</span>!</p></div>
+  </div>
+  <div class="callout emerald" style="margin-top:18px;"><b>Sub 3 (<span class="m">∑n ≤ 10⁶</span>):</b> Số bước lặp là <span class="m">log₂(10¹⁵) ≈ 50</span>. Thêm dừng sớm <span class="ic">if (sum &gt;= D * k) return true;</span> giúp code chạy rất nhẹ trong 1,0s (thực tế ~0,47s cho trọn 40/40 test).</div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 3</span><span class="ftr-num">38 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 3" data-title="Code Bài 3 (1/2): Hàm check(D)">
+  <div class="top-bar emerald"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 3</span><span class="kicker emerald">BÀI 3 · CODE 1/2</span></div>
+    <span class="rail-mini">Kiểm tra ∑ min(a_i, D) ≥ k · D</span>
+  </div>
+  <h2 class="title">Code Bài 3 — Phần 1: Hàm check(D)</h2>
+  <div class="grid-code"><div class="code-box">
+  <div class="code-hdr">
+    <div class="leds"><span></span><span></span><span></span></div>
+    <span class="code-name">bai3.cpp (1/2)</span><span class="code-tag">Hàm check</span>
+    <button class="copy-btn" data-full="bai3_full" onclick="copyCode(this)">Chép full</button>
+  </div>
+  <pre class="code"><span class="kw">bool</span> check(<span class="kw">long</span> <span class="kw">long</span> D, <span class="kw">const</span> <span class="kw">vector</span>&lt;<span class="kw">long</span> <span class="kw">long</span>&gt;&amp; a, <span class="kw">int</span> k) {
+    <span class="kw">long</span> <span class="kw">long</span> sum = <span class="num">0</span>;
+    <span class="kw">for</span> (<span class="kw">long</span> <span class="kw">long</span> x : a) {
+        sum += <span class="fn">min</span>(x, D);
+        <span class="kw">if</span> (sum &gt;= D * k) <span class="kw">return</span> true;
+    }
+    <span class="kw">return</span> sum &gt;= D * k;
+}</pre>
+</div><div class="card t-violet" style="justify-content:space-between;"><div><h3 style="margin-bottom:6px;">Giải thích hàm check(D)</h3><div class="step-list"><div class="step-item"><span class="step-num violet">1</span><div class="step-txt">Mỗi người góp tối đa <span class='ic'>min(x, D)</span> ca.</div></div><div class="step-item"><span class="step-num emerald">2</span><div class="step-txt">Cộng xong hễ đạt <span class='ic'>D * k</span> thì trả <span class='ic'>true</span> sớm ngay — tăng tốc rất mạnh!</div></div><div class="step-item"><span class="step-num amber">3</span><div class="step-txt">Nhờ cận <span class='ic'>r = total / k</span>, tích <span class='ic'>D * k ≤ total ≤ 10¹⁵</span> không bao giờ tràn.</div></div></div></div><div class='callout' style='margin-top:0;font-size:13.8px;'>Nhấn <b>Chép full</b> để lấy trọn file <span class='ic'>bai3.cpp</span>.</div></div></div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 3</span><span class="ftr-num">39 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 3" data-title="Code Bài 3 (2/2): Vòng lặp CNP">
+  <div class="top-bar emerald"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 3</span><span class="kicker emerald">BÀI 3 · CODE 2/2</span></div>
+    <span class="rail-mini">40/40 AC · 4,0 điểm</span>
+  </div>
+  <h2 class="title">Code Bài 3 — Phần 2: Chặt nhị phân trong main()</h2>
+  <div class="grid-code"><div class="code-box">
+  <div class="code-hdr">
+    <div class="leds"><span></span><span></span><span></span></div>
+    <span class="code-name">bai3.cpp (2/2)</span><span class="code-tag">40/40 AC</span>
+    <button class="copy-btn" data-full="bai3_full" onclick="copyCode(this)">Chép full</button>
+  </div>
+  <pre class="code"><span class="kw">int</span> T; cin &gt;&gt; T;
+<span class="kw">while</span> (T--) {
+    <span class="kw">int</span> n, k; cin &gt;&gt; n &gt;&gt; k;
+    <span class="kw">vector</span>&lt;<span class="kw">long</span> <span class="kw">long</span>&gt; a(n);
+    <span class="kw">long</span> <span class="kw">long</span> total = <span class="num">0</span>;
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; n; i++) {
+        cin &gt;&gt; a[i];
+        total += a[i];
+    }
+    <span class="kw">long</span> <span class="kw">long</span> l = <span class="num">0</span>, r = total / k;
+    <span class="kw">while</span> (l &lt; r) {
+        <span class="kw">long</span> <span class="kw">long</span> mid = (l + r + <span class="num">1</span>) / <span class="num">2</span>;
+        <span class="kw">if</span> (check(mid, a, k)) l = mid;
+        <span class="kw">else</span> r = mid - <span class="num">1</span>;
+    }
+    cout &lt;&lt; l &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+}</pre>
+</div><div class="card t-rose" style="justify-content:space-between;"><div><h3 style="margin-bottom:6px;">3 bẫy cần tránh</h3><div class="step-list"><div class="step-item"><span class="step-num rose">1</span><div class="step-txt">Dùng <span class='ic'>mid = (l + r) / 2</span> khi gán <span class='ic'>l = mid</span> → lặp vô hạn!</div></div><div class="step-item"><span class="step-num rose">2</span><div class="step-txt">Đặt <span class='ic'>r = max(a_i)</span> → sai khi <span class='ic'>k = 1</span>.</div></div><div class="step-item"><span class="step-num amber">3</span><div class="step-txt">Quên reset <span class='ic'>total = 0</span> giữa <span class='m'>T ≤ 100</span> bộ test.</div></div></div></div></div></div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 3</span><span class="ftr-num">40 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 4" data-title="Đề bài & giải thích yêu cầu">
+  <div class="top-bar blue"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 4</span><span class="kicker blue">BÀI 4 · HIỂU ĐỀ</span></div>
+    <span class="rail-mini">3,0 điểm · 2,0s · bai4.inp/.out</span>
+  </div>
+  <h2 class="title">Bài 4: Dãy tiêu chuẩn — Hiểu rõ đề bài</h2>
+  
+<div class="body">
+  <ul class="points">
+    <li>Với mỗi số nguyên dương <span class="m">x</span>, <span class="ic">s(x)</span> là <b>tổng các ước nguyên dương thực sự (&lt; x)</b> của <span class="m">x</span> (không tính chính <span class="m">x</span>). Quy ước <span class="ic">s(1) = 0</span>.</li>
+    <li>Cho dãy <span class="m">a₁, a₂, …, a_N</span> (<span class="m">N ≤ 10⁶, 1 ≤ a_i ≤ 10¹²</span>) và số nguyên không âm <span class="m">M ≤ 10⁹</span>.</li>
+    <li>Ràng buộc vàng: <b><span class="ic ic-b">max(a_i) − min(a_i) ≤ 10⁶</span></b>.</li>
+    <li><b>Yêu cầu:</b> Tìm độ dài đoạn con <b>liên tiếp</b> dài nhất sao cho <span class="ic">max s(a_i) − min s(a_i) ≤ M</span> trong đoạn đó.</li>
+  </ul>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 4</span><span class="ftr-num">41 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 4" data-title="Ví dụ mẫu & tách 2 bài toán con">
+  <div class="top-bar blue"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 4</span><span class="kicker blue">BÀI 4 · VÍ DỤ</span></div>
+    <span class="rail-mini">2 ví dụ mẫu</span>
+  </div>
+  <h2 class="title">Chạy tay 2 ví dụ mẫu & tách bài làm 2 nửa</h2>
+  
+<div class="body" style="gap:14px;">
+  <table class="clean" style="font-size:15.8px;">
+    <thead><tr><th>Test</th><th>N, M &amp; Dãy a</th><th>Dãy s(a_i)</th><th>Đoạn dài nhất &amp; KQ</th></tr></thead>
+    <tbody>
+      <tr><td>VD 1</td><td>6, 5 · <span class="ic">2 10 4 9 6 12</span></td><td><span class="ic">1 8 3 4 6 16</span></td><td><span class="ic ic-g">[8, 3, 4, 6]</span> (8−3=5≤5) → <b>4</b></td></tr>
+      <tr><td>VD 2</td><td>4, 0 · <span class="ic">1 5 7 4</span></td><td><span class="ic">0 1 1 3</span></td><td><span class="ic ic-g">[1, 1]</span> (1−1=0≤0) → <b>2</b></td></tr>
+    </tbody>
+  </table>
+  <div class="cols-2">
+    <div class="card t-blue"><span class="badge b-blue">BÀI TOÁN CON (1)</span><h3>Tính S(a_i) cho mọi i = 1..N</h3><p>Dùng sàng ước để đổi toàn bộ dãy <span class="m">a</span> sang mảng mới <span class="ic">b[i] = S(a_i)</span>.</p></div>
+    <div class="card t-cyan"><span class="badge b-cyan">BÀI TOÁN CON (2)</span><h3>Đoạn [l, r] dài nhất có max − min ≤ M</h3><p>Chạy 2 con trỏ + <span class="ic">dq_max, dq_min</span> trên mảng <span class="ic">b[]</span>.</p></div>
+  </div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 4</span><span class="ftr-num">42 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 4" data-title="Lộ trình 3 subtask">
+  <div class="top-bar blue"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 4</span><span class="kicker blue">BÀI 4 · LỘ TRÌNH</span></div>
+    <span class="rail-mini">Sub 1 → Sub 2 → Sub 3</span>
+  </div>
+  <h2 class="title">3 Subtask của Bài 4</h2>
+  
+<div class="body"><div class="cols-3">
+  <div class="card t-emerald"><span class="badge b-emerald">SUB 1 · 30% (0,9đ)</span><h3>N ≤ 10³; a_i ≤ 10⁶</h3><p><b>(1):</b> Chia thử tới √a_i.<br><b>(2):</b> 2 vòng lặp <span class="ic">O(N²)</span>.</p></div>
+  <div class="card t-amber"><span class="badge b-amber">SUB 2 · 30% (0,9đ)</span><h3>N ≤ 10⁶; a_i ≤ 10⁶</h3><p><b>(1):</b> Sàng ước từ <span class="m">1..max(a)</span>.<br><b>(2):</b> 2 con trỏ + 2 deque <span class="ic">O(N)</span>.</p></div>
+  <div class="card t-blue"><span class="badge b-blue">SUB 3 · 40% (1,2đ)</span><h3>a_i ≤ 10¹²; R − L ≤ 10⁶</h3><p><b>(1):</b> Sàng ước phân đoạn <span class="ic">[L, R]</span>.<br><b>(2):</b> Giữ nguyên 2 deque <span class="ic">O(N)</span>.</p></div>
+</div></div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 4</span><span class="ftr-num">43 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 4" data-title="Sub 1: Code cơ bản & đặt vấn đề">
+  <div class="top-bar emerald"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 4</span><span class="kicker emerald">SUB 1 · CODE</span></div>
+    <span class="rail-mini">N ≤ 10³; a_i ≤ 10⁶</span>
+  </div>
+  <h2 class="title">Subtask 1: Chia thử O(√a_i) + duyệt 2 vòng O(N²)</h2>
+  <div class="grid-code"><div class="code-box">
+  <div class="code-hdr">
+    <div class="leds"><span></span><span></span><span></span></div>
+    <span class="code-name">bai4_sub1.cpp</span><span class="code-tag">30% điểm</span>
+    <button class="copy-btn" onclick="copyCode(this)">Sao chép</button>
+  </div>
+  <pre class="code sm"><span class="kw">long</span> <span class="kw">long</span> calc(<span class="kw">long</span> <span class="kw">long</span> x) {
+    <span class="kw">long</span> <span class="kw">long</span> sum = <span class="num">0</span>;
+    <span class="kw">for</span> (<span class="kw">long</span> <span class="kw">long</span> d = <span class="num">1</span>; d * d &lt;= x; d++) {
+        <span class="kw">if</span> (x % d == <span class="num">0</span>) {
+            sum += d;
+            <span class="kw">if</span> (d != x / d) sum += x / d;
+        }
+    }
+    <span class="kw">return</span> sum - x;
+}
+<span class="kw">int</span> Ans = <span class="num">0</span>;
+<span class="kw">for</span> (<span class="kw">int</span> l = <span class="num">0</span>; l &lt; N; l++) {
+    <span class="kw">long</span> <span class="kw">long</span> mn = b[l], mx = b[l];
+    <span class="kw">for</span> (<span class="kw">int</span> r = l; r &lt; N; r++) {
+        mn = <span class="fn">min</span>(mn, b[r]); mx = <span class="fn">max</span>(mx, b[r]);
+        <span class="kw">if</span> (mx - mn &gt; M) <span class="kw">break</span>;
+        Ans = <span class="fn">max</span>(Ans, r - l + <span class="num">1</span>);
+    }
+}</pre>
+</div><div class="card t-emerald" style="justify-content:space-between;"><div><h3 style="margin-bottom:6px;">Đặt vấn đề lên Sub 2 & 3</h3><div class="step-list"><div class="step-item"><span class="step-num emerald">1</span><div class="step-txt">Với <span class='m'>N ≤ 10³, a_i ≤ 10⁶</span>, cả hai phần chạy rất nhẹ.</div></div><div class="step-item"><span class="step-num rose">2</span><div class="step-txt"><b>Nút thắt (1):</b> Khi <span class='m'>N = 10⁶, a_i = 10¹²</span>, chia thử tốn <span class='m'>10⁶ × 10⁶ = 10¹²</span> → <b>TLE</b>!</div></div><div class="step-item"><span class="step-num rose">3</span><div class="step-txt"><b>Nút thắt (2):</b> 2 vòng lặp <span class='ic'>[l, r]</span> với <span class='m'>N = 10⁶</span> tốn <span class='m'>10¹²</span> → <b>TLE</b>!</div></div></div></div></div></div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 4</span><span class="ftr-num">44 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 4" data-title="Bài (1) · Ý tưởng sàng ước">
+  <div class="top-bar amber"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 4</span><span class="kicker amber">BÀI (1) · SUB 2</span></div>
+    <span class="rail-mini">Chứng minh d ≤ √x</span>
+  </div>
+  <h2 class="title">Đổi góc nhìn & chứng minh chỉ cần xét d ≤ √x</h2>
+  
+<div class="body">
+  <ul class="points amber">
+    <li><b>Sàng ước:</b> Thay vì từng số <span class="m">x</span> tự đi tìm ước, ta cho từng ước <span class="m">d</span> đi <b>cộng <span class="m">d</span> vào tất cả bội của nó</b>.</li>
+    <li><b>Ước đối:</b> Nếu <span class="m">d</span> là ước của <span class="m">x</span> thì <span class="ic">p = x / d</span> cũng là ước của <span class="m">x</span>. <b>Vì sao chỉ cần <span class="m">d ≤ √x</span>?</b> Vì nếu cả <span class="m">d &gt; √x</span> lẫn <span class="m">x / d &gt; √x</span> thì tích <span class="m">d · (x / d) &gt; x</span> — vô lý!</li>
+  </ul>
+  <div class="big-formula"><span class="eq-line">s(x) = <span class="sigma"><span class="sup">&nbsp;</span><span class="sym">∑</span><span class="sub">d | x, d &lt; x</span></span> d &nbsp;&nbsp;và&nbsp;&nbsp; x ≤ R ≤ 10<sup>12</sup> &nbsp;⟹&nbsp; <span class="hl">d ≤ √x ≤ 10<sup>6</sup></span></span></div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 4</span><span class="ftr-num">45 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 4" data-title="Bài (1) · Sàng phân đoạn là gì?">
+  <div class="top-bar blue"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 4</span><span class="kicker blue">BÀI (1) · SUB 3</span></div>
+    <span class="rail-mini">Giải thích q, st và S[x − L]</span>
+  </div>
+  <h2 class="title">Sàng ước phân đoạn trên [L, R]: trả lời 4 câu hỏi gốc</h2>
+  
+<div class="body"><div class="cols-2">
+  <div class="card t-blue">
+    <span class="badge b-blue">CÂU 1 · LƯU Ở ĐÂU?</span>
+    <h3>Dịch gốc mảng: S[x − L]</h3>
+    <p>Đặt <span class="ic">L = min(a)</span>, <span class="ic">R = max(a)</span>. Vì <span class="m">R − L ≤ 10<sup>6</sup></span>, số <span class="m">x</span> lưu ở ô <b><span class="ic">S[x − L]</span></b> (dài ≤ 10<sup>6</sup> + 1 ô thay vì 10<sup>12</sup>!).</p>
+  </div>
+  <div class="card t-amber">
+    <span class="badge b-amber">CÂU 2 · BỘI ĐẦU TIÊN ≥ L?</span>
+    <h3>q = <span class="frac"><span class="num">L + d − 1</span><span class="den">d</span></span> · d</h3>
+    <p>Làm tròn <b>lên</b> bội của <span class="m">d</span>: • (L=4, d=2) → 4 • (L=4, d=3) → <b>6</b> (tránh 4/3·3=3 &lt; 4!) • (L=6, d=3) → 6.</p>
+  </div>
+  <div class="card t-emerald">
+    <span class="badge b-emerald">CÂU 3 · VÌ SAO st = max(q, d²)?</span>
+    <h3>Tránh cộng trùng cặp (d, x/d)</h3>
+    <p>Ví dụ <span class="ic">x = 6</span>: cặp <span class="ic">(2, 3)</span> đã tính ở <span class="ic">d = 2</span>. Khi tới <span class="ic">d = 3</span>, vì <span class="ic">6 &lt; 3² = 9</span> nên bắt đầu từ <span class="ic">st = 9</span> sẽ bỏ qua 6 → không trùng!</p>
+  </div>
+  <div class="card t-rose">
+    <span class="badge b-rose">CÂU 4 · p != d &amp; TRỪ x?</span>
+    <h3>Chính phương &amp; ước thực sự</h3>
+    <p>Khi <span class="ic">p == d</span> (ví dụ 9 = 3×3) chỉ cộng 3 một lần. Cuối cùng <b><span class="ic">S[x − L] -= x</span></b> để bỏ chính <span class="m">x</span> (và <span class="ic">s(1) = 1 − 1 = 0</span>).</p>
+  </div>
+</div></div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 4</span><span class="ftr-num">46 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 4" data-title="Bài (1) · Chạy tay mảng S[] trên [4, 10]">
+  <div class="top-bar blue"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 4</span><span class="kicker blue">BÀI (1) · CHẠY TAY</span></div>
+    <span class="rail-mini">Theo dõi mảng S[x − 4]</span>
+  </div>
+  <h2 class="title">Chạy tay giá trị mảng S[] trên đoạn [L = 4, R = 10]</h2>
+  
+<div class="body">
+  <table class="clean" style="font-size:15.5px;text-align:center;">
+    <thead><tr><th style="text-align:left;">Sau bước</th><th>x=4</th><th>x=5</th><th>x=6</th><th>x=7</th><th>x=8</th><th>x=9</th><th>x=10</th></tr></thead>
+    <tbody>
+      <tr><td style="text-align:left;"><b>d=1</b> (st=4) · cộng (1, x)</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
+      <tr><td style="text-align:left;"><b>d=2</b> (st=4) · x=4,6,8,10</td><td><b>+2</b> → 7</td><td>6</td><td><b>+2+3</b> → 12</td><td>8</td><td><b>+2+4</b> → 15</td><td>10</td><td><b>+2+5</b> → 18</td></tr>
+      <tr><td style="text-align:left;"><b>d=3</b> (st=max(6,9)=<b>9</b>)</td><td>7</td><td>6</td><td>12</td><td>8</td><td>15</td><td><b>+3</b> → 13</td><td>18</td></tr>
+      <tr class="hi-row"><td style="text-align:left;"><b>Cuối: trừ x</b> → s(x)</td><td><b>3</b></td><td><b>1</b></td><td><b>6</b></td><td><b>1</b></td><td><b>7</b></td><td><b>4</b></td><td><b>8</b></td></tr>
+    </tbody>
+  </table>
+  <div class="callout emerald" style="margin-top:16px;">Kiểm tra lại: <span class="ic">s(6) = 1+2+3 = 6</span>, <span class="ic">s(9) = 1+3 = 4</span>, <span class="ic">s(10) = 1+2+5 = 8</span> — <b>khớp 100%!</b></div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 4</span><span class="ftr-num">47 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 4" data-title="Bài (1) · Code sàng ước phân đoạn">
+  <div class="top-bar blue"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 4</span><span class="kicker blue">BÀI (1) · CODE</span></div>
+    <span class="rail-mini">Đơn giản, không cần sàng nguyên tố</span>
+  </div>
+  <h2 class="title">Code sàng ước phân đoạn trên đoạn [L, R]</h2>
+  <div class="grid-code"><div class="code-box">
+  <div class="code-hdr">
+    <div class="leds"><span></span><span></span><span></span></div>
+    <span class="code-name">bai4.cpp (phần 1)</span><span class="code-tag">Sàng phân đoạn</span>
+    <button class="copy-btn" data-full="bai4_full" onclick="copyCode(this)">Chép full</button>
+  </div>
+  <pre class="code"><span class="kw">vector</span>&lt;<span class="kw">long</span> <span class="kw">long</span>&gt; S(R - L + <span class="num">1</span>, <span class="num">0</span>);
+<span class="kw">for</span> (<span class="kw">long</span> <span class="kw">long</span> d = <span class="num">1</span>; d * d &lt;= R; d++) {
+    <span class="kw">long</span> <span class="kw">long</span> q = (L + d - <span class="num">1</span>) / d * d;
+    <span class="kw">long</span> <span class="kw">long</span> st = <span class="fn">max</span>(q, d * d);
+    <span class="kw">for</span> (<span class="kw">long</span> <span class="kw">long</span> x = st; x &lt;= R; x += d) {
+        S[x - L] += d;
+        <span class="kw">long</span> <span class="kw">long</span> p = x / d;
+        <span class="kw">if</span> (p != d) {
+            S[x - L] += p;
+        }
+    }
+}
+<span class="kw">for</span> (<span class="kw">long</span> <span class="kw">long</span> x = L; x &lt;= R; x++) {
+    S[x - L] -= x;
+}</pre>
+</div><div class="card t-blue" style="justify-content:space-between;"><div><h3 style="margin-bottom:6px;">Đúng 15 dòng code!</h3><div class="step-list"><div class="step-item"><span class="step-num blue">1</span><div class="step-txt">Chạy xong vòng này, ta có sẵn tổng ước thực sự của <b>mọi số</b> trong đoạn <span class='ic'>[L, R]</span>.</div></div><div class="step-item"><span class="step-num amber">2</span><div class="step-txt">Bước nối sang phần (2): đổi mảng <span class='ic'>a[i]</span> thành <b><span class='ic'>b[i] = S[a[i] - L]</span></b>!</div></div><div class="step-item"><span class="step-num emerald">3</span><div class="step-txt">Bấm <b>Chép full</b> để lấy trọn file <span class='ic'>bai4.cpp</span>.</div></div></div></div></div></div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 4</span><span class="ftr-num">48 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 4" data-title="Nối Phần (1) → Phần (2)">
+  <div class="top-bar cyan"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 4</span><span class="kicker cyan">BÀI (1) → BÀI (2)</span></div>
+    <span class="rail-mini">b[i] = S[a[i] − L]</span>
+  </div>
+  <h2 class="title">Sàng ước xong rồi, ta chuyển sang giải mảng b[] như thế nào?</h2>
+  
+<div class="body">
+  <div class="big-formula sm">b[i] = S[a[i] − L] &nbsp;&nbsp;(∀ i = 0..N − 1)</div>
+  <ul class="points cyan" style="margin-top:14px;">
+    <li>Từ giây phút này, <b>bài toán "ước số" coi như biến mất hoàn toàn!</b></li>
+    <li>Ta chỉ còn một mảng số thường <span class="ic">b[0..N−1]</span> và số <span class="m">M</span>.</li>
+    <li><b>Nhiệm vụ còn lại:</b> Tìm đoạn liên tiếp <span class="ic">[l, r]</span> dài nhất sao cho <span class="ic">max(b[l..r]) − min(b[l..r]) ≤ M</span>.</li>
+    <li><b>Tính đơn điệu:</b> Khi mở rộng <span class="m">r</span> sang phải, <span class="ic">max</span> chỉ tăng và <span class="ic">min</span> chỉ giảm → hiệu <span class="ic">max − min</span> chỉ tăng! Do đó <b>dùng được 2 con trỏ <span class="ic">[l, r]</span></b> (không bao giờ quay lui <span class="m">l</span>).</li>
+  </ul>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 4</span><span class="ftr-num">49 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 4" data-title="Cấu tạo hàng đợi 2 đầu (Deque)">
+  <div class="top-bar cyan"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 4</span><span class="kicker cyan">BÀI (2) · DEQUE</span></div>
+    <span class="rail-mini">front ↔ back</span>
+  </div>
+  <h2 class="title">Cấu tạo Deque (lưu chỉ số i để biết khi nào hết hạn)</h2>
+  
+<div class="body">
+  <div class="card" style="align-items:center;justify-content:center;padding:24px;">
+    <svg viewBox="0 0 640 200" width="100%" style="max-height:220px;">
+      <rect x="160" y="65" width="320" height="72" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+      <text x="320" y="107" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" font-weight="800" fill="#1e3a8a">front  ←   chỉ số trong [l, r]   →  back</text>
+      <text x="76" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#059669">push_front()</text>
+      <text x="76" y="122" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#e11d48">pop_front()</text>
+      <text x="564" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#059669">push_back()</text>
+      <text x="564" y="122" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#e11d48">pop_back()</text>
+      <text x="320" y="176" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="15.5" font-weight="700" fill="#475569">Lưu CHỈ SỐ i (không lưu giá trị b[i]) để kiểm tra xem phần tử đầu còn nằm trong [l, r] không!</text>
+    </svg>
+  </div>
+  <div class="callout" style="margin-top:16px;">Mỗi thao tác thêm / xóa ở 2 đầu đều mất <b>O(1)</b>. Ta dùng <b><span class="ic">dq_max</span></b> để biết MAX và <b><span class="ic">dq_min</span></b> để biết MIN ngay lập tức!</div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 4</span><span class="ftr-num">50 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 4" data-title="dq_max: Luôn giữ dãy GIẢM dần">
+  <div class="top-bar blue"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 4</span><span class="kicker blue">BÀI (2) · DQ_MAX</span></div>
+    <span class="rail-mini">MAX = b[dq_max.front()]</span>
+  </div>
+  <h2 class="title">Deque tìm MAX (dq_max): Vì sao luôn giảm dần?</h2>
+  
+<div class="cols-2" style="flex:1;min-height:0;align-items:stretch;">
+  <div class="card" style="justify-content:center;align-items:center;">
+    <svg viewBox="0 0 420 215" width="100%">
+      <text x="210" y="24" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="15.5" font-weight="800" fill="#1e3a8a">Giá trị trong dq_max giảm dần →</text>
+      <rect x="40" y="55" width="46" height="120" rx="6" fill="#2563eb"/><rect x="108" y="75" width="46" height="100" rx="6" fill="#3b82f6"/>
+      <rect x="176" y="100" width="46" height="75" rx="6" fill="#60a5fa"/><rect x="244" y="122" width="46" height="53" rx="6" fill="#93c5fd"/>
+      <rect x="312" y="142" width="46" height="33" rx="6" fill="#bfdbfe"/>
+      <text x="63" y="198" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#1e3a8a">front (MAX)</text>
+      <text x="335" y="198" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#475569">back</text>
+    </svg>
+  </div>
+  <div class="card t-blue" style="justify-content:center;gap:12px;">
+    <h3>Thêm chỉ số <span class="m">r</span> vào <span class="ic">dq_max</span></h3>
+    <pre style="background:#0f172a;color:#e2e8f0;padding:13px 16px;border-radius:10px;font-family:var(--mono);font-size:13.2px;line-height:1.5;">while (!dq_max.empty()
+    &amp;&amp; b[dq_max.back()] &lt;= b[r]) {
+    dq_max.pop_back();
+}
+dq_max.push_back(r);</pre>
+    <p style="font-size:14.6px;"><b>Ví dụ:</b> <span class="ic">dq_max</span> đang có <span class="ic">[8, 3]</span>, giờ <span class="ic">b[r] = 4</span> vào → xóa <span class="ic">3</span> vì <span class="ic">3</span> vừa nhỏ hơn <span class="ic">4</span>, vừa hết hạn sớm hơn <span class="ic">4</span>! Còn lại <span class="ic">[8, 4]</span> → MAX luôn là <b><span class="ic ic-b">b[dq_max.front()]</span></b>.</p>
+  </div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 4</span><span class="ftr-num">51 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 4" data-title="dq_min: Luôn giữ dãy TĂNG dần">
+  <div class="top-bar emerald"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 4</span><span class="kicker emerald">BÀI (2) · DQ_MIN</span></div>
+    <span class="rail-mini">MIN = b[dq_min.front()]</span>
+  </div>
+  <h2 class="title">Deque tìm MIN (dq_min): Vì sao luôn tăng dần?</h2>
+  
+<div class="cols-2" style="flex:1;min-height:0;align-items:stretch;">
+  <div class="card" style="justify-content:center;align-items:center;">
+    <svg viewBox="0 0 420 215" width="100%">
+      <text x="210" y="24" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="15.5" font-weight="800" fill="#065f46">Giá trị trong dq_min tăng dần →</text>
+      <rect x="40" y="142" width="46" height="33" rx="6" fill="#059669"/><rect x="108" y="122" width="46" height="53" rx="6" fill="#10b981"/>
+      <rect x="176" y="100" width="46" height="75" rx="6" fill="#34d399"/><rect x="244" y="75" width="46" height="100" rx="6" fill="#6ee7b7"/>
+      <rect x="312" y="55" width="46" height="120" rx="6" fill="#a7f3d0"/>
+      <text x="63" y="198" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#065f46">front (MIN)</text>
+      <text x="335" y="198" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#475569">back</text>
+    </svg>
+  </div>
+  <div class="card t-emerald" style="justify-content:center;gap:12px;">
+    <h3>Thêm chỉ số <span class="m">r</span> vào <span class="ic">dq_min</span></h3>
+    <pre style="background:#0f172a;color:#e2e8f0;padding:13px 16px;border-radius:10px;font-family:var(--mono);font-size:13.2px;line-height:1.5;">while (!dq_min.empty()
+    &amp;&amp; b[dq_min.back()] &gt;= b[r]) {
+    dq_min.pop_back();
+}
+dq_min.push_back(r);</pre>
+    <p style="font-size:14.6px;"><b>Ví dụ:</b> <span class="ic">dq_min</span> đang có <span class="ic">[3, 8]</span>, giờ <span class="ic">b[r] = 4</span> vào → xóa <span class="ic">8</span> vì <span class="ic">8</span> vừa lớn hơn <span class="ic">4</span>, vừa hết hạn sớm hơn <span class="ic">4</span>! Còn lại <span class="ic">[3, 4]</span> → MIN luôn là <b><span class="ic ic-g">b[dq_min.front()]</span></b>.</p>
+  </div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 4</span><span class="ftr-num">52 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 4" data-title="Ghép 2 Deque vào giải trọn Bài 4">
+  <div class="top-bar cyan"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 4</span><span class="kicker cyan">BÀI (2) · GHÉP LẠI</span></div>
+    <span class="rail-mini">4 bước trong vòng lặp for r</span>
+  </div>
+  <h2 class="title">Có dq_max và dq_min rồi, ghép lại giải Bài 4 thế nào?</h2>
+  
+<div class="body">
+  <div class="step-list" style="gap:13px;">
+    <div class="step-item"><span class="step-num blue">1</span><div class="step-txt"><b>Thêm <span class="ic">r</span> vào <span class="ic">dq_max</span></b> (xóa đuôi nếu <span class="ic">≤ b[r]</span>) → đảm bảo <span class="ic">b[dq_max.front()]</span> là <b>MAX</b> của đoạn <span class="ic">[l, r]</span>.</div></div>
+    <div class="step-item"><span class="step-num emerald">2</span><div class="step-txt"><b>Thêm <span class="ic">r</span> vào <span class="ic">dq_min</span></b> (xóa đuôi nếu <span class="ic">≥ b[r]</span>) → đảm bảo <span class="ic">b[dq_min.front()]</span> là <b>MIN</b> của đoạn <span class="ic">[l, r]</span>.</div></div>
+    <div class="step-item"><span class="step-num rose">3</span><div class="step-txt"><b>Trong khi đoạn bị hỏng (<span class="ic">MAX − MIN &gt; M</span>):</b> nếu <span class="ic">dq_max.front() == l</span> thì <span class="ic">pop_front()</span>; nếu <span class="ic">dq_min.front() == l</span> thì <span class="ic">pop_front()</span>; rồi tăng <b><span class="ic">l++</span></b> để thu hẹp bên trái!</div></div>
+    <div class="step-item"><span class="step-num amber">4</span><div class="step-txt"><b>Cập nhật đáp án:</b> Ra khỏi <span class="ic">while</span> thì <span class="ic">[l, r]</span> chắc chắn hợp lệ và <b>dài nhất kết thúc tại r</b> → <span class="ic">Ans = max(Ans, r − l + 1)</span>!</div></div>
+  </div>
+  <div class="callout cyan" style="margin-top:14px;">Chỉ cần kiểm tra đúng <span class="ic">front()</span> vì chỉ số trong cả 2 deque luôn <b>tăng dần</b> → phần tử cũ nhất luôn đứng ở đầu!</div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 4</span><span class="ftr-num">53 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 4" data-title="Chạy tay ghép 2 Deque trên VD1">
+  <div class="top-bar blue"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 4</span><span class="kicker blue">BÀI (2) · CHẠY TAY</span></div>
+    <span class="rail-mini">b = [1, 8, 3, 4, 6, 16], M = 5</span>
+  </div>
+  <h2 class="title">Chạy tay từng bước r = 0..5 trên VD1</h2>
+  
+<div class="body">
+  <table class="clean" style="font-size:14.6px;">
+    <thead><tr><th>r (b[r])</th><th>dq_max (giá trị)</th><th>dq_min (giá trị)</th><th>Thu hẹp l?</th><th>[l..r] &amp; Ans</th></tr></thead>
+    <tbody>
+      <tr><td>0 (1)</td><td>[1]</td><td>[1]</td><td>1−1=0 ≤ 5 (giữ l=0)</td><td>[0..0] · Ans=1</td></tr>
+      <tr><td>1 (8)</td><td>[8]</td><td>[1, 8] → [8]</td><td>8−1=7 &gt; 5 → bỏ idx 0, <b>l=1</b></td><td>[1..1] · Ans=1</td></tr>
+      <tr><td>2 (3)</td><td>[8, 3]</td><td>[3]</td><td>8−3=5 ≤ 5 (giữ l=1)</td><td>[1..2] · Ans=2</td></tr>
+      <tr><td>3 (4)</td><td>[8, 4]</td><td>[3, 4]</td><td>8−3=5 ≤ 5 (giữ l=1)</td><td>[1..3] · Ans=3</td></tr>
+      <tr class="hi-row"><td>4 (6)</td><td>[8, 6]</td><td>[3, 4, 6]</td><td>8−3=5 ≤ 5 (giữ l=1)</td><td>[1..4] · <b>Ans=4</b></td></tr>
+      <tr><td>5 (16)</td><td>[16]</td><td>[16]</td><td>16−3=13&gt;5 → kéo l tới <b>l=5</b></td><td>[5..5] · Ans=4</td></tr>
+    </tbody>
+  </table>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 4</span><span class="ftr-num">54 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 4" data-title="Mô phỏng: Cửa sổ trượt 2 deque">
+  <div class="top-bar blue"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 4</span><span class="kicker blue">BÀI (2) · MÔ PHỎNG</span></div>
+    <span class="rail-mini">VD1: S = [1, 8, 3, 4, 6, 16], M = 5</span>
+  </div>
+  <h2 class="title">Mô phỏng: Cửa sổ trượt với dq_max & dq_min</h2>
+  
+<div class="body top" style="gap:12px;">
+  <div class="sim-bar">
+    <span class="sim-lbl">VD1: a = [2, 10, 4, 9, 6, 12] → S = [1, 8, 3, 4, 6, 16], M = 5</span>
+    <div class="btn-row">
+      <button class="btn btn-amber" onclick="b4Step()">+1 bước</button>
+      <button class="btn btn-blue" onclick="b4All()">Chạy hết</button>
+      <button class="btn btn-ghost" onclick="b4Reset()">Đặt lại</button>
+    </div>
+  </div>
+  <div class="card" style="gap:13px;flex:1;justify-content:center;">
+    <div class="b4-strip" id="b4Strip"></div>
+    <div class="callout" style="margin-top:2px;font-size:15px;" id="b4Msg">Nhấn "+1 bước" để mở rộng r.</div>
+    <div class="cols-4" style="gap:10px;">
+      <div class="kv-box" style="flex-direction:column;align-items:flex-start;gap:2px;"><span style="font-size:11px;">dq_max (giá trị)</span><b id="b4DqMax" style="font-size:15px;color:var(--blue);">[]</b></div>
+      <div class="kv-box" style="flex-direction:column;align-items:flex-start;gap:2px;"><span style="font-size:11px;">dq_min (giá trị)</span><b id="b4DqMin" style="font-size:15px;color:var(--emerald);">[]</b></div>
+      <div class="kv-box" style="flex-direction:column;align-items:flex-start;gap:2px;"><span style="font-size:11px;">max − min</span><b id="b4Diff" style="font-size:18px;">—</b></div>
+      <div class="ans-tile" style="padding:8px 12px;"><small>Ans</small><b id="b4Best" style="font-size:26px;">0</b></div>
+    </div>
+  </div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 4</span><span class="ftr-num">55 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 4" data-title="Code Full AC bai4.cpp (Phần 2)">
+  <div class="top-bar emerald"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 4</span><span class="kicker emerald">BÀI 4 · CODE FULL</span></div>
+    <span class="rail-mini">40/40 AC · 3,0 điểm</span>
+  </div>
+  <h2 class="title">Code Bài 4 — Phần 2: Chuyển sang b[] & 2 deque</h2>
+  <div class="grid-code"><div class="code-box">
+  <div class="code-hdr">
+    <div class="leds"><span></span><span></span><span></span></div>
+    <span class="code-name">bai4.cpp (phần 2)</span><span class="code-tag">40/40 AC</span>
+    <button class="copy-btn" data-full="bai4_full" onclick="copyCode(this)">Chép full</button>
+  </div>
+  <pre class="code sm"><span class="kw">vector</span>&lt;<span class="kw">long</span> <span class="kw">long</span>&gt; b(N);
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; N; i++) b[i] = S[a[i] - L];
+<span class="kw">deque</span>&lt;<span class="kw">int</span>&gt; dq_max, dq_min;
+<span class="kw">int</span> l = <span class="num">0</span>, Ans = <span class="num">0</span>;
+<span class="kw">for</span> (<span class="kw">int</span> r = <span class="num">0</span>; r &lt; N; r++) {
+    <span class="kw">while</span> (!dq_max.<span class="fn">empty</span>() &amp;&amp; b[dq_max.<span class="fn">back</span>()] &lt;= b[r])
+        dq_max.<span class="fn">pop_back</span>();
+    dq_max.<span class="fn">push_back</span>(r);
+    <span class="kw">while</span> (!dq_min.<span class="fn">empty</span>() &amp;&amp; b[dq_min.<span class="fn">back</span>()] &gt;= b[r])
+        dq_min.<span class="fn">pop_back</span>();
+    dq_min.<span class="fn">push_back</span>(r);
+    <span class="kw">while</span> (b[dq_max.<span class="fn">front</span>()] - b[dq_min.<span class="fn">front</span>()] &gt; M) {
+        <span class="kw">if</span> (dq_max.<span class="fn">front</span>() == l) dq_max.<span class="fn">pop_front</span>();
+        <span class="kw">if</span> (dq_min.<span class="fn">front</span>() == l) dq_min.<span class="fn">pop_front</span>();
+        l++;
+    }
+    Ans = <span class="fn">max</span>(Ans, r - l + <span class="num">1</span>);
+}
+cout &lt;&lt; Ans &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;</pre>
+</div><div class="card t-rose" style="justify-content:space-between;"><div><h3 style="margin-bottom:6px;">3 bẫy cần tránh</h3><div class="step-list"><div class="step-item"><span class="step-num rose">1</span><div class="step-txt">Quên trừ <span class='ic'>S[x - L] -= x</span> (đề chỉ tính ước thực sự &lt; x).</div></div><div class="step-item"><span class="step-num rose">2</span><div class="step-txt">Quên <span class='ic'>if (p != d)</span> → cộng trùng √x với số chính phương.</div></div><div class="step-item"><span class="step-num amber">3</span><div class="step-txt">Dùng <span class='ic'>int</span> 32-bit cho <span class='ic'>S[]</span> → tràn khi <span class='ic'>s(x) &gt; 4 × 10¹²</span>!</div></div></div></div><div class='callout' style='margin-top:0;font-size:13.8px;'>Nhấn <b>Chép full</b> để lấy trọn file <span class='ic'>bai4.cpp</span>.</div></div></div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 4</span><span class="ftr-num">56 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 5" data-title="Đề bài & giải thích luật an toàn">
+  <div class="top-bar emerald"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 5</span><span class="kicker emerald">BÀI 5 · HIỂU ĐỀ</span></div>
+    <span class="rail-mini">2,0 điểm · 2,0s · bai5.inp/.out</span>
+  </div>
+  <h2 class="title">Bài 5: Leo bậc — Hiểu rõ đề bài & luật an toàn</h2>
+  
+<div class="body">
+  <ul class="points emerald">
+    <li>Cầu thang gồm <span class="m">n</span> bậc (<span class="m">1..n</span>, bắt đầu ở bậc 0). Có <span class="m">m</span> bậc hỏng không được bước lên (<span class="m">m = 0</span> thì dòng 2 trống).</li>
+    <li>Mỗi lần bước lên <span class="m">1, 2, …, k</span> bậc. Bước độ dài <span class="m">≥ 2</span> gọi là <b>bước dài</b>; bước độ dài 1 gọi là <b>bước ngắn</b>.</li>
+    <li><b>Luật an toàn:</b> Sau mỗi bước dài <b>bắt buộc</b> đi tiếp một bước ngắn (+1) — <i>trừ khi đã tới ngay đỉnh <span class="m">n</span></i>. Tổng số bước dài không vượt quá <span class="m">L</span>.</li>
+  </ul>
+  <div class="callout rose" style="margin-top:16px;"><b>Ví dụ dễ nhầm (<span class="ic">n=5, k=3, L=2</span>):</b> <span class="ic ic-r">0 → 1 → 3 → 5</span> <b>SAI</b> vì bước <span class="ic">1→3</span> dài 2, nên sau đó không được bước dài <span class="ic">3→5</span> nữa! Còn <span class="ic ic-g">0 → 2 → 3 → 5</span> <b>ĐÚNG</b> vì sau bước dài <span class="ic">0→2</span> có bước ngắn <span class="ic">2→3</span>, và bước dài <span class="ic">3→5</span> đã chạm đỉnh <span class="m">5</span>!</div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 5</span><span class="ftr-num">57 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 5" data-title="Ví dụ mẫu & lộ trình 4 subtask">
+  <div class="top-bar emerald"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 5</span><span class="kicker emerald">BÀI 5 · LỘ TRÌNH</span></div>
+    <span class="rail-mini">Mỗi subtask 25% = 0,5 điểm</span>
+  </div>
+  <h2 class="title">Ví dụ mẫu & lộ trình 4 Subtask</h2>
+  
+<div class="body" style="gap:14px;">
+  <table class="clean" style="font-size:15.5px;">
+    <thead><tr><th>Test</th><th>n, k, m, L (bậc hỏng)</th><th>KQ</th><th>Giải thích</th></tr></thead>
+    <tbody>
+      <tr><td>VD 1</td><td>5, 3, 1, 1 (hỏng: <span class="ic">2</span>)</td><td><b>3</b></td><td><span class="ic">0→1→3→4→5</span>, <span class="ic">0→1→4→5</span>, <span class="ic">0→3→4→5</span>.</td></tr>
+      <tr><td>VD 2</td><td>5, 3, 1, 0 (hỏng: <span class="ic">2</span>)</td><td><b>0</b></td><td>L = 0 (cấm bước dài) nên không thể vượt bậc 2 hỏng.</td></tr>
+      <tr><td>VD 3</td><td>6, 3, 0, 1 (không hỏng)</td><td><b>10</b></td><td>Dùng tối đa 1 bước dài (độ dài 2 hoặc 3) → 10 lộ trình hợp lệ.</td></tr>
+    </tbody>
+  </table>
+  <div class="cols-4">
+    <div class="card t-emerald"><span class="badge b-emerald">SUB 1 · 25%</span><h3>n, L ≤ 20</h3><p>Quay lui thử mọi lộ trình đúng luật.</p></div>
+    <div class="card t-amber"><span class="badge b-amber">SUB 2 · 25%</span><h3>n, k ≤ 10³; L ≤ 100</h3><p>QHĐ <span class="ic">dp0 / dp1</span> duyệt <span class="m">k</span> bậc.</p></div>
+    <div class="card t-blue"><span class="badge b-blue">SUB 3 · 25%</span><h3>n, k ≤ 10⁵; L ≤ 1</h3><p>Tối ưu tổng đoạn bằng <span class="ic">pre[]</span>.</p></div>
+    <div class="card t-violet"><span class="badge b-violet">SUB 4 · 25%</span><h3>n, k ≤ 10⁵; L ≤ 100</h3><p>Dùng <span class="ic">pre[]</span> cho mọi lớp <span class="m">j = 1..L</span>.</p></div>
+  </div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 5</span><span class="ftr-num">58 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 5" data-title="Sub 1: Quay lui & đặt vấn đề">
+  <div class="top-bar emerald"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 5</span><span class="kicker emerald">SUB 1 · CODE</span></div>
+    <span class="rail-mini">n, L ≤ 20 · 25% điểm</span>
+  </div>
+  <h2 class="title">Subtask 1: Quay lui dfs(pos, used, prev_long)</h2>
+  <div class="grid-code"><div class="code-box">
+  <div class="code-hdr">
+    <div class="leds"><span></span><span></span><span></span></div>
+    <span class="code-name">bai5_sub1.cpp</span><span class="code-tag">25% điểm</span>
+    <button class="copy-btn" onclick="copyCode(this)">Sao chép</button>
+  </div>
+  <pre class="code"><span class="kw">int</span> dfs(<span class="kw">int</span> pos, <span class="kw">int</span> used, <span class="kw">bool</span> prev_long) {
+    <span class="kw">if</span> (pos == n) <span class="kw">return</span> <span class="num">1</span>;
+    <span class="kw">int</span> res = <span class="num">0</span>;
+    <span class="kw">for</span> (<span class="kw">int</span> step = <span class="num">1</span>; step &lt;= k; step++) {
+        <span class="kw">if</span> (prev_long &amp;&amp; step &gt;= <span class="num">2</span>) <span class="kw">break</span>;
+        <span class="kw">int</span> nxt = pos + step;
+        <span class="kw">if</span> (nxt &gt; n || bad[nxt]) <span class="kw">continue</span>;
+        <span class="kw">int</span> nused = used + (step &gt;= <span class="num">2</span>);
+        <span class="kw">if</span> (nused &gt; L) <span class="kw">continue</span>;
+        res = (res + dfs(nxt, nused, step &gt;= <span class="num">2</span>)) % MOD;
+    }
+    <span class="kw">return</span> res;
+}</pre>
+</div><div class="card t-emerald" style="justify-content:space-between;"><div><h3 style="margin-bottom:6px;">Đặt vấn đề lên Sub 2</h3><div class="step-list"><div class="step-item"><span class="step-num emerald">1</span><div class="step-txt">Chỉ cần truyền 3 tham số: bậc hiện tại <span class='ic'>pos</span>, số bước dài <span class='ic'>used</span>, và bước vừa rồi có dài không <span class='ic'>prev_long</span>.</div></div><div class="step-item"><span class="step-num rose">2</span><div class="step-txt"><b>Lên Sub 2 (<span class='m'>n, k ≤ 10³</span>):</b> Đệ quy gọi lặp đi lặp lại cùng 1 trạng thái → bùng nổ mũ <b>TLE</b>!</div></div><div class="step-item"><span class="step-num amber">3</span><div class="step-txt"><b>Ý tưởng QHĐ:</b> Mỗi bộ <span class='ic'>(pos, used, prev_long)</span> chỉ tính <b>đúng 1 lần</b> và lưu vào bảng!</div></div></div></div></div></div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 5</span><span class="ftr-num">59 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 5" data-title="Tại sao lại gọi dp[i] rồi dp[i][j]?">
+  <div class="top-bar amber"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 5</span><span class="kicker amber">SUB 2 · CÁCH GỌI DP</span></div>
+    <span class="rail-mini">Xây dần từ bài cơ bản</span>
+  </div>
+  <h2 class="title">Tại sao lại gọi dp[i] rồi nâng lên dp[i][j]?</h2>
+  
+<div class="body">
+  <ul class="points amber">
+    <li><b>Bài leo bậc cơ bản</b> (không giới hạn bước dài, không cấm bước liên tiếp): ta chỉ cần gọi <b><span class="ic">dp[i]</span></b> = số cách nhảy từ bậc <span class="m">0 → i</span>.</li>
+    <li><b>Nhưng bài này có thêm giới hạn ≤ L bước dài!</b> Nếu chỉ biết "đã tới bậc <span class="m">i</span>" thì ta <b>KHÔNG biết mình còn quyền bước dài nữa hay không</b>!</li>
+    <li>⇒ Bắt buộc phải thêm 1 chiều thứ 2 là <b><span class="m">j</span></b> = số bước dài đã dùng:</li>
+  </ul>
+  <div class="big-formula sm">dp[i][j] = số cách nhảy từ <span class="sky">0 → i</span> và đã dùng đúng <span class="hl">j bước dài</span></div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 5</span><span class="ftr-num">60 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 5" data-title="Draft dp[i][j] & phát hiện lỗi">
+  <div class="top-bar rose"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 5</span><span class="kicker rose">SUB 2 · DRAFT</span></div>
+    <span class="rail-mini">Bắt lỗi: chắc gì là 1 bước ngắn?</span>
+  </div>
+  <h2 class="title">Thử viết công thức cho dp[i][j] → phát hiện lỗi ngay!</h2>
+  
+<div class="body">
+  <div class="big-formula sm" style="text-align:left;padding:16px 26px;">
+    <div class="eq-line left">TH1 (bước ngắn +1): &nbsp; dp[i][j] += dp[i − 1][j]</div>
+    <div style="color:#94a3b8;font-size:14.5px;margin:2px 0 12px;">→ không tốn thêm bước dài nên giữ nguyên j.</div>
+    <div class="eq-line left">TH2 (bước dài +2..+k): &nbsp; dp[i][j] += <span class="sigma"><span class="sup">i − 2</span><span class="sym">∑</span><span class="sub">p = max(0, i − k)</span></span> <span class="red">dp[p][j − 1]</span></div>
+    <div style="color:#94a3b8;font-size:14.5px;margin-top:4px;">→ tốn thêm 1 bước dài nên trước đó ở p đã dùng j − 1 bước dài.</div>
+  </div>
+  <div class="callout rose" style="margin-top:16px;"><b>VẤN ĐỀ CHÍ MẠNG Ở TH2!</b> Trong <span class="ic ic-r">dp[p][j − 1]</span>, <b>CHẮC GÌ cách đến p kết thúc bằng 1 bước ngắn?!</b> Nếu trước đó vừa bước dài vào <span class="m">p</span>, rồi bước dài tiếp từ <span class="m">p → i</span> (ví dụ <span class="ic">0 → 2 → 4</span>) → <b>SAI LUẬT!</b></div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 5</span><span class="ftr-num">61 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 5" data-title="Vì sao tách thành dp0[i][j] và dp1[i][j]?">
+  <div class="top-bar emerald"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 5</span><span class="kicker emerald">SUB 2 · TÁCH TRẠNG THÁI</span></div>
+    <span class="rail-mini">Khớp 100% 3 tham số của dfs!</span>
+  </div>
+  <h2 class="title">Khắc phục: Tách dp[i][j] thành 2 mảng dp0 và dp1</h2>
+  
+<div class="body">
+  <p class="lead">Để biết chắc bước trước có phải bước ngắn không, ta thêm đúng 1 bit trạng thái (0 = ngắn, 1 = dài):</p>
+  <div class="cols-2">
+    <div class="card t-blue">
+      <span class="badge b-blue">dp0[i][j]  (0 = KHÔNG dài)</span>
+      <h3>Bước cuối là bước ngắn (+1)</h3>
+      <p>Số cách đến bậc <span class="m">i</span>, đã dùng <span class="m">j</span> bước dài, và bước vừa nhảy vào <span class="m">i</span> có độ dài <b>1</b> (riêng bậc 0 quy ước là <span class="ic">dp0[0][0] = 1</span>).</p>
+    </div>
+    <div class="card t-amber">
+      <span class="badge b-amber">dp1[i][j]  (1 = VỪA DÀI)</span>
+      <h3>Bước cuối là bước dài (+2..+k)</h3>
+      <p>Số cách đến bậc <span class="m">i</span>, đã dùng <span class="m">j</span> bước dài, và bước vừa nhảy vào <span class="m">i</span> có độ dài <b>≥ 2</b>.</p>
+    </div>
+  </div>
+  <div class="callout emerald" style="margin-top:16px;">So sánh lại với Sub 1: <span class="ic">(pos, used, prev_long)</span> chính là <b><span class="ic">(i, j, 0/1)</span></b> của QHĐ!</div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 5</span><span class="ftr-num">62 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 5" data-title="Giải thích chi tiết công thức dp0 và dp1">
+  <div class="top-bar emerald"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 5</span><span class="kicker emerald">SUB 2 · CÔNG THỨC</span></div>
+    <span class="rail-mini">Tại sao lại viết như vậy?</span>
+  </div>
+  <h2 class="title">Tại sao công thức dp0[i][j] và dp1[i][j] lại như vậy?</h2>
+  
+<div class="body"><div class="cols-2">
+  <div class="card t-blue">
+    <span class="badge b-blue">TÍNH dp0[i][j] (bước cuối +1)</span>
+    <div style="background:#0f172a;color:#38bdf8;padding:13px 14px;border-radius:10px;font-family:var(--mono);font-size:14px;font-weight:800;text-align:center;">dp0[i][j] = dp0[i−1][j] + dp1[i−1][j]</div>
+    <ul class="points compact">
+      <li>Từ bậc <span class="m">i − 1</span> bước lên <span class="m">1</span> bậc không tốn bước dài ⇒ giữ nguyên <b><span class="m">j</span></b>.</li>
+      <li><b>Tại sao cộng cả <span class="ic">dp0</span> lẫn <span class="ic">dp1</span>?</b> Vì sau bước ngắn hay sau bước dài đều <b>được phép</b> bước tiếp +1!</li>
+    </ul>
+  </div>
+  <div class="card t-amber">
+    <span class="badge b-amber">TÍNH dp1[i][j] (bước cuối +2..+k)</span>
+    <div style="background:#0f172a;color:#fde047;padding:8px 12px;border-radius:10px;font-family:var(--mono);font-size:14px;font-weight:800;">
+      <div class="eq-line">dp1[i][j] = <span class="sigma"><span class="sup">i − 2</span><span class="sym">∑</span><span class="sub">p = max(0, i−k)</span></span> dp0[p][j − 1]</div>
+    </div>
+    <ul class="points compact amber">
+      <li>Độ dài <span class="m">2..k</span> ⇒ xuất phát từ <span class="ic">p ∈ [i−k, i−2]</span> (chặn <span class="ic">p ≥ 0</span>).</li>
+      <li>Tốn 1 bước dài ⇒ trước đó là <b><span class="m">j − 1</span></b> (<span class="ic">j = 0</span> thì <span class="ic">dp1 = 0</span>).</li>
+      <li><b>Chỉ cộng <span class="ic">dp0</span></b> (cấm cộng <span class="ic">dp1</span> để tránh 2 bước dài liền nhau!).</li>
+    </ul>
+  </div>
+</div></div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 5</span><span class="ftr-num">63 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 5" data-title="Khởi tạo, bậc hỏng & đáp án">
+  <div class="top-bar emerald"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 5</span><span class="kicker emerald">SUB 2 · BIÊN & ĐÁP ÁN</span></div>
+    <span class="rail-mini">Kiểm tra mọi trường hợp biên</span>
+  </div>
+  <h2 class="title">Khởi tạo, xử lý bậc hỏng & công thức tính đáp án</h2>
+  
+<div class="body"><div class="cols-3">
+  <div class="card t-blue"><span class="badge b-blue">KHỞI TẠO</span><h3>dp0[0][0] = 1</h3><p>Đứng ở bậc 0 có 1 cách, dùng 0 bước dài. Đặt vào <span class="ic">dp0</span> (không phải <span class="ic">dp1</span>) vì ngay từ bậc 0 ta <b>được phép bước dài ngay</b>!</p></div>
+  <div class="card t-rose"><span class="badge b-rose">BẬC HỎNG</span><h3>dp0 = dp1 = 0</h3><p>Nếu <span class="ic">bad[i] == true</span> thì bỏ qua (<span class="ic">continue</span>). Mọi cách nhảy tới hoặc đi qua bậc hỏng (kể cả bậc <span class="m">n</span>) đều bằng <b>0</b>.</p></div>
+  <div class="card t-emerald"><span class="badge b-emerald">ĐÁP ÁN</span><h3>Cộng cả dp0 và dp1</h3><p style="font-size:15px;text-align:center;margin:4px 0;"><span class="sigma"><span class="sup">L</span><span class="sym">∑</span><span class="sub">j = 0</span></span> (dp0[n][j] + dp1[n][j])</p><p>Cộng cả <span class="ic">dp1[n][j]</span> vì tới đỉnh <span class="m">n</span> thì <b>không cần bước +1 nữa</b>!</p></div>
+</div></div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 5</span><span class="ftr-num">64 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 5" data-title="Chạy tay từng ô VD1 (n=5, k=3, L=1)">
+  <div class="top-bar emerald"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 5</span><span class="kicker emerald">SUB 2 · CHẠY TAY</span></div>
+    <span class="rail-mini">Bậc hỏng: {2}</span>
+  </div>
+  <h2 class="title">Chạy tay từng ô dp0[i][j] và dp1[i][j] trên VD1</h2>
+  
+<div class="body">
+  <table class="clean" style="font-size:14.2px;">
+    <thead><tr><th>Trạng thái</th><th>Công thức tính trực tiếp</th><th>Giá trị</th><th>Lộ trình tương ứng</th></tr></thead>
+    <tbody>
+      <tr><td><b>dp0[0][0]</b>, <b>dp0[1][0]</b></td><td>khởi tạo 1; bước 0→1</td><td>1, 1</td><td>[0], [0→1]</td></tr>
+      <tr class="bad-row"><td>bậc 2 (hỏng)</td><td>bad[2] = true → bỏ qua</td><td>0</td><td>—</td></tr>
+      <tr><td><b>dp1[3][1]</b></td><td>dp0[0][0] + dp0[1][0] = 1 + 1</td><td><b>2</b></td><td>0→3, 0→1→3</td></tr>
+      <tr><td><b>dp0[4][1]</b></td><td>dp0[3][1] + dp1[3][1] = 0 + 2</td><td><b>2</b></td><td>0→3→4, 0→1→3→4</td></tr>
+      <tr><td><b>dp1[4][1]</b></td><td>dp0[1][0] + dp0[2][0] = 1 + 0</td><td><b>1</b></td><td>0→1→4</td></tr>
+      <tr class="hi-row"><td><b>dp0[5][1]</b></td><td>dp0[4][1] + dp1[4][1] = 2 + 1</td><td><b>3</b></td><td>0→3→4→5, 0→1→3→4→5, 0→1→4→5</td></tr>
+    </tbody>
+  </table>
+  <div class="callout emerald" style="margin-top:12px;">Cộng tại bậc 5: <span class="ic">dp0[5][0] + dp1[5][0] + dp0[5][1] + dp1[5][1] = 0 + 0 + 3 + 0 = <b>3</b></span>!</div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 5</span><span class="ftr-num">65 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 5" data-title="Mô phỏng: Bảng QHĐ 2 lớp VD1">
+  <div class="top-bar emerald"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 5</span><span class="kicker emerald">SUB 2 · MÔ PHỎNG</span></div>
+    <span class="rail-mini">n=5, k=3, L=1, hỏng=[2]</span>
+  </div>
+  <h2 class="title">Mô phỏng: Lan truyền dp0 & dp1 trên VD1 (bậc 2 hỏng)</h2>
+  
+<div class="body top" style="gap:12px;">
+  <div class="sim-bar">
+    <span class="sim-lbl">Chuyển lớp số bước dài j để xem dp0, dp1:</span>
+    <div class="btn-row">
+      <button class="btn btn-light sel" onclick="b5Show(0,this)">Lớp j = 0</button>
+      <button class="btn btn-light" onclick="b5Show(1,this)">Lớp j = 1</button>
+    </div>
+  </div>
+  <div class="card" style="gap:18px;flex:1;justify-content:center;">
+    <div class="b5-grid" id="b5Grid"></div>
+    <div class="callout emerald" style="margin-top:4px;font-size:15.5px;" id="b5Note"></div>
+  </div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 5</span><span class="ftr-num">66 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 5" data-title="Đặt vấn đề Sub 3 & 4: Tối ưu bằng pre[]">
+  <div class="top-bar violet"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 5</span><span class="kicker violet">SUB 2 → SUB 3 & 4</span></div>
+    <span class="rail-mini">Từ O(n·k·L) xuống O(n·L)</span>
+  </div>
+  <h2 class="title">Tại sao phải dùng Prefix Sum (pre[]) ở Sub 3 & Sub 4?</h2>
+  
+<div class="body">
+  <ul class="points violet">
+    <li>Ở Sub 2, vòng lặp <span class="ic">for p</span> tốn <b>O(k)</b> mỗi bậc ⇒ tổng <b>O(n · k · L)</b> (lên Sub 3 <span class="m">n, k ≤ 10<sup>5</sup></span> là <span class="m">10<sup>10</sup></span> → <b>TLE</b>!).</li>
+    <li>Nhận xét: tổng dưới đây là <b>tổng một đoạn liên tiếp</b> trên mảng <span class="ic">dp0[·][j − 1]</span> đã tính xong hoàn toàn!</li>
+    <li>Dựng <span class="ic ic-v">pre[i] = (pre[i − 1] + dp0[i][j − 1]) % MOD</span> ⇒ lấy tổng đoạn trong <b>O(1)</b>!</li>
+  </ul>
+  <div class="big-formula"><span class="eq-line"><span class="sigma"><span class="sup">i − 2</span><span class="sym">∑</span><span class="sub">p = max(0, i − k)</span></span> dp0[p][j − 1] &nbsp;=&nbsp; <span class="hl">pre[i − 2] − pre[i − k − 1]</span></span></div>
+  <div class="callout amber" style="font-size:14.8px;"><b>Ví dụ:</b> • <span class="ic">i=5, k=3</span>: tổng <span class="ic">[2..3] = pre[3] − pre[1]</span> &nbsp;• <span class="ic">i=3, k=3</span>: <span class="ic">i−k−1 = −1 &lt; 0</span> ⇒ trừ <span class="ic">0</span> (chỉ lấy <span class="ic">pre[1]</span>)!</div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 5</span><span class="ftr-num">67 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Bài 5" data-title="Code Full AC bai5.cpp (mảng 2D đơn giản)">
+  <div class="top-bar emerald"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="prob-tag">Bài 5</span><span class="kicker emerald">BÀI 5 · CODE FULL</span></div>
+    <span class="rail-mini">40/40 AC · ~84 MB / 512 MB</span>
+  </div>
+  <h2 class="title">Code Bài 5 cực đơn giản: dp0[i][j], dp1[i][j] + pre[]</h2>
+  <div class="grid-code"><div class="code-box">
+  <div class="code-hdr">
+    <div class="leds"><span></span><span></span><span></span></div>
+    <span class="code-name">bai5.cpp</span><span class="code-tag">40/40 AC</span>
+    <button class="copy-btn" data-full="bai5_full" onclick="copyCode(this)">Chép full</button>
+  </div>
+  <pre class="code sm">dp0[<span class="num">0</span>][<span class="num">0</span>] = <span class="num">1</span>;
+<span class="kw">for</span> (<span class="kw">int</span> j = <span class="num">0</span>; j &lt;= L; j++) {
+    <span class="kw">if</span> (j &gt;= <span class="num">1</span>) {
+        pre[<span class="num">0</span>] = dp0[<span class="num">0</span>][j - <span class="num">1</span>];
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt;= n; i++)
+            pre[i] = (pre[i - <span class="num">1</span>] + dp0[i][j - <span class="num">1</span>]) % MOD;
+    }
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt;= n; i++) {
+        <span class="kw">if</span> (bad[i]) <span class="kw">continue</span>;
+        dp0[i][j] = (dp0[i - <span class="num">1</span>][j] + dp1[i - <span class="num">1</span>][j]) % MOD;
+        <span class="kw">if</span> (j &gt;= <span class="num">1</span> &amp;&amp; k &gt;= <span class="num">2</span> &amp;&amp; i &gt;= <span class="num">2</span>) {
+            <span class="kw">int</span> r = i - <span class="num">2</span>, l = i - k - <span class="num">1</span>;
+            <span class="kw">int</span> sum = pre[r] - (l &gt;= <span class="num">0</span> ? pre[l] : <span class="num">0</span>);
+            <span class="kw">if</span> (sum &lt; <span class="num">0</span>) sum += MOD;
+            dp1[i][j] = sum;
+        }
+    }
+}
+<span class="kw">int</span> Ans = <span class="num">0</span>;
+<span class="kw">for</span> (<span class="kw">int</span> j = <span class="num">0</span>; j &lt;= L; j++) {
+    Ans = (Ans + dp0[n][j]) % MOD;
+    Ans = (Ans + dp1[n][j]) % MOD;
+}
+cout &lt;&lt; Ans &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;</pre>
+</div><div class="card t-emerald" style="justify-content:space-between;"><div><h3 style="margin-bottom:6px;">Đơn giản & an toàn 100%</h3><div class="step-list"><div class="step-item"><span class="step-num emerald">1</span><div class="step-txt">Dùng thẳng mảng 2D <span class='ic'>dp0[i][j], dp1[i][j]</span> (chỉ ~84 MB / 512 MB) — bỏ hẳn <span class='ic'>ndp, swap, fill</span>!</div></div><div class="step-item"><span class="step-num rose">2</span><div class="step-txt">Trừ modulo dễ âm (vd: <span class='ic'>2 − 999999999 &lt; 0</span>) → bắt buộc <span class='ic'>if (sum &lt; 0) sum += MOD;</span>.</div></div><div class="step-item"><span class="step-num amber">3</span><div class="step-txt">Đủ điều kiện <span class='ic'>j &gt;= 1 && k &gt;= 2 && i &gt;= 2</span> để không đọc chỉ số âm.</div></div></div></div><div class='callout' style='margin-top:0;font-size:13.8px;'>Bấm <b>Chép full</b> để lấy trọn file <span class='ic'>bai5.cpp</span> (đã kiểm 40/40 AC).</div></div></div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Bài 5</span><span class="ftr-num">68 / 69</span></div>
+</section>
+<section class="slide" data-chapter="Tổng quan" data-title="Tổng kết 5 bài Mock Test 4">
+  <div class="top-bar emerald"></div>
+  <div class="hdr">
+    <div class="hdr-left"><span class="kicker emerald">TỔNG KẾT</span></div>
+    <span class="rail-mini">20,0 điểm</span>
+  </div>
+  <h2 class="title">Chốt lại 5 chìa khóa tư duy của Mock Test 4</h2>
+  
+<div class="body">
+  <table class="clean" style="font-size:16.2px;">
+    <thead><tr><th>Bài</th><th>Điểm</th><th>Cách giải cốt lõi</th></tr></thead>
+    <tbody>
+      <tr><td><b>Bài 1</b></td><td>6,0</td><td><span class="ic">a' = a / GCD(a, b)</span> · Nếu <span class="ic">a' &gt; n / b</span> in <span class="ic">0</span>, ngược lại in <span class="ic">⌊n / (a' · b)⌋</span>.</td></tr>
+      <tr><td><b>Bài 2</b></td><td>5,0</td><td><span class="ic">cnt0, cnt1</span> → <span class="ic">val[i] = cnt0[i] − cnt1[i]</span> → <span class="ic">Ans = max(Ans, i − First[val[i]])</span>.</td></tr>
+      <tr><td><b>Bài 3</b></td><td>4,0</td><td>CNP trên <span class="ic">D ∈ [0, total / k]</span> kiểm tra <span class="ic">∑ min(a_i, D) ≥ k · D</span> (đủ <span class="m">k</span> cột đỏ cao <span class="m">D</span>).</td></tr>
+      <tr><td><b>Bài 4</b></td><td>3,0</td><td>Sàng ước phân đoạn <span class="ic">[L, R]</span> (<span class="ic">d² ≤ R</span>) → mảng <span class="ic">b[i] = S[a[i]−L]</span> → 2 con trỏ &amp; <span class="ic">dq_max / dq_min</span>.</td></tr>
+      <tr><td><b>Bài 5</b></td><td>2,0</td><td><span class="ic">dp0[i][j] / dp1[i][j]</span> (sửa lỗi <span class="ic">Draft</span>) + <span class="ic">pre[i − 2] − pre[i − k − 1]</span>.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout emerald" style="margin-top:18px;">Cả 5 lời giải đều được viết đơn giản nhất có thể và kiểm chứng <b>200/200 test AC</b>!</div>
+</div>
+  <div class="ftr"><span>TopLearn Mock Test 4 · Tổng quan</span><span class="ftr-num">69 / 69</span></div>
+</section>
+    </div>
+  </div>
+
+  <div id="dock">
+    <button class="dock-btn" onclick="go(cur - 1)">◀ Trước</button>
+    <span id="counter">01 / 69</span>
+    <button class="dock-btn" onclick="go(cur + 1)">Sau ▶</button>
+    <div class="dock-sep"></div>
+    <button class="dock-btn dock-p" data-ch="Bài 1" onclick="jumpChapter('Bài 1')">B1</button>
+    <button class="dock-btn dock-p" data-ch="Bài 2" onclick="jumpChapter('Bài 2')">B2</button>
+    <button class="dock-btn dock-p" data-ch="Bài 3" onclick="jumpChapter('Bài 3')">B3</button>
+    <button class="dock-btn dock-p" data-ch="Bài 4" onclick="jumpChapter('Bài 4')">B4</button>
+    <button class="dock-btn dock-p" data-ch="Bài 5" onclick="jumpChapter('Bài 5')">B5</button>
+    <div class="dock-sep"></div>
+    <button class="dock-btn" onclick="toggleToc()">☰ Mục lục</button>
+  </div>
+
+  <div id="toc" onclick="if(event.target===this) toggleToc()">
+    <div class="toc-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="font-size:19px;font-weight:800;">Mục lục · TopLearn Mock Test 4</h3>
+        <button class="dock-btn" style="background:#0f172a;color:#fff;" onclick="toggleToc()">Đóng</button>
+      </div>
+      <div class="toc-tabs"><button class="toc-tab active" data-ch="Tất cả" onclick="setTab('Tất cả')">Tất cả</button>
+<button class="toc-tab" data-ch="Tổng quan" onclick="setTab('Tổng quan')">Tổng quan</button>
+<button class="toc-tab" data-ch="Bài 1" onclick="setTab('Bài 1')">Bài 1</button>
+<button class="toc-tab" data-ch="Bài 2" onclick="setTab('Bài 2')">Bài 2</button>
+<button class="toc-tab" data-ch="Bài 3" onclick="setTab('Bài 3')">Bài 3</button>
+<button class="toc-tab" data-ch="Bài 4" onclick="setTab('Bài 4')">Bài 4</button>
+<button class="toc-tab" data-ch="Bài 5" onclick="setTab('Bài 5')">Bài 5</button></div>
+      <div class="toc-grid" id="tocGrid"></div>
+    </div>
+  </div>
+
+  <script>
+window.FULL_CODES = {"bai1_full": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(0);\n    cin.tie(0);\n    freopen(\"bai1.inp\", \"r\", stdin);\n    freopen(\"bai1.out\", \"w\", stdout);\n\n    long long n, a, b;\n    cin >> n >> a >> b;\n    long long g = std::gcd(a, b);\n    long long a1 = a / g;\n    if (a1 > n / b) {\n        cout << 0 << '\\n';\n    } else {\n        long long L = a1 * b;\n        cout << (n / L) << '\\n';\n    }\n    return 0;\n}", "bai2_full": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(0); cin.tie(0);\n    freopen(\"bai2.inp\", \"r\", stdin);\n    freopen(\"bai2.out\", \"w\", stdout);\n\n    string s; cin >> s;\n    int n = (int)s.size();\n    s = ' ' + s;\n    int offset = n;\n    vector<int> First(2 * n + 1, -1);\n    First[0 + offset] = 0;\n\n    int cnt0 = 0, cnt1 = 0, Ans = 0;\n    for (int i = 1; i <= n; i++) {\n        if (s[i] >= '0' && s[i] <= '9') cnt1++;\n        else cnt0++;\n        int val = cnt0 - cnt1;\n        if (First[val + offset] != -1)\n            Ans = max(Ans, i - First[val + offset]);\n        else\n            First[val + offset] = i;\n    }\n    cout << Ans << '\\n';\n    return 0;\n}", "bai3_full": "#include <bits/stdc++.h>\nusing namespace std;\n\nbool check(long long D, const vector<long long>& a, int k) {\n    long long sum = 0;\n    for (long long x : a) {\n        sum += min(x, D);\n        if (sum >= D * k) return true;\n    }\n    return sum >= D * k;\n}\n\nint main() {\n    ios::sync_with_stdio(0); cin.tie(0);\n    freopen(\"bai3.inp\", \"r\", stdin);\n    freopen(\"bai3.out\", \"w\", stdout);\n\n    int T; cin >> T;\n    while (T--) {\n        int n, k; cin >> n >> k;\n        vector<long long> a(n);\n        long long total = 0;\n        for (int i = 0; i < n; i++) { cin >> a[i]; total += a[i]; }\n        long long l = 0, r = total / k;\n        while (l < r) {\n            long long mid = (l + r + 1) / 2;\n            if (check(mid, a, k)) l = mid; else r = mid - 1;\n        }\n        cout << l << '\\n';\n    }\n    return 0;\n}", "bai4_full": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(0); cin.tie(0);\n    freopen(\"bai4.inp\", \"r\", stdin);\n    freopen(\"bai4.out\", \"w\", stdout);\n\n    int N; long long M; cin >> N >> M;\n    vector<long long> a(N);\n    long long L = LLONG_MAX, R = LLONG_MIN;\n    for (int i = 0; i < N; i++) {\n        cin >> a[i];\n        L = min(L, a[i]); R = max(R, a[i]);\n    }\n    vector<long long> S(R - L + 1, 0);\n    for (long long d = 1; d * d <= R; d++) {\n        long long q = (L + d - 1) / d * d;\n        long long st = max(q, d * d);\n        for (long long x = st; x <= R; x += d) {\n            S[x - L] += d;\n            long long p = x / d;\n            if (p != d) S[x - L] += p;\n        }\n    }\n    for (long long x = L; x <= R; x++) S[x - L] -= x;\n\n    vector<long long> b(N);\n    for (int i = 0; i < N; i++) b[i] = S[a[i] - L];\n    deque<int> dq_max, dq_min;\n    int l = 0, Ans = 0;\n    for (int r = 0; r < N; r++) {\n        while (!dq_max.empty() && b[dq_max.back()] <= b[r]) dq_max.pop_back();\n        dq_max.push_back(r);\n        while (!dq_min.empty() && b[dq_min.back()] >= b[r]) dq_min.pop_back();\n        dq_min.push_back(r);\n        while (b[dq_max.front()] - b[dq_min.front()] > M) {\n            if (dq_max.front() == l) dq_max.pop_front();\n            if (dq_min.front() == l) dq_min.pop_front();\n            l++;\n        }\n        Ans = max(Ans, r - l + 1);\n    }\n    cout << Ans << '\\n';\n    return 0;\n}", "bai5_full": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MOD = 1000000007;\nconst int MAXN = 100005;\nconst int MAXL = 105;\n\nint dp0[MAXN][MAXL], dp1[MAXN][MAXL];\nint pre[MAXN];\nbool bad[MAXN];\n\nint main() {\n    ios::sync_with_stdio(0); cin.tie(0);\n    freopen(\"bai5.inp\", \"r\", stdin);\n    freopen(\"bai5.out\", \"w\", stdout);\n\n    int n, k, m, L;\n    cin >> n >> k >> m >> L;\n    for (int i = 1; i <= m; i++) {\n        int x; cin >> x; bad[x] = true;\n    }\n\n    dp0[0][0] = 1;\n    for (int j = 0; j <= L; j++) {\n        if (j >= 1) {\n            pre[0] = dp0[0][j - 1];\n            for (int i = 1; i <= n; i++)\n                pre[i] = (pre[i - 1] + dp0[i][j - 1]) % MOD;\n        }\n        for (int i = 1; i <= n; i++) {\n            if (bad[i]) continue;\n            dp0[i][j] = (dp0[i - 1][j] + dp1[i - 1][j]) % MOD;\n            if (j >= 1 && k >= 2 && i >= 2) {\n                int r = i - 2, l = i - k - 1;\n                int sum = pre[r] - (l >= 0 ? pre[l] : 0);\n                if (sum < 0) sum += MOD;\n                dp1[i][j] = sum;\n            }\n        }\n    }\n\n    int Ans = 0;\n    for (int j = 0; j <= L; j++) {\n        Ans = (Ans + dp0[n][j]) % MOD;\n        Ans = (Ans + dp1[n][j]) % MOD;\n    }\n    cout << Ans << '\\n';\n    return 0;\n}"};
+
+const slides = Array.from(document.querySelectorAll('.slide'));
+let cur = 0;
+let activeTab = 'Tất cả';
+
+function fitStage() {
+  const s = Math.min((window.innerWidth - 28) / 1280, (window.innerHeight - 84) / 720, 1.45);
+  document.getElementById('stage').style.transform = `scale(${s})`;
+}
+window.addEventListener('resize', fitStage);
+fitStage();
+
+function updateDock() {
+  const ch = slides[cur].dataset.chapter || '';
+  document.querySelectorAll('.dock-p').forEach(b => b.classList.toggle('cur-p', b.dataset.ch === ch));
+  document.getElementById('counter').textContent = `${String(cur + 1).padStart(2, '0')} / ${slides.length}`;
+}
+
+function go(i) {
+  if (i < 0 || i >= slides.length) return;
+  slides[cur].classList.remove('active');
+  cur = i;
+  slides[cur].classList.add('active');
+  updateDock();
+  renderToc();
+}
+
+function jumpChapter(ch) {
+  const idx = slides.findIndex(sl => sl.dataset.chapter === ch);
+  if (idx >= 0) go(idx);
+}
+
+function toggleToc() {
+  document.getElementById('toc').classList.toggle('open');
+  if (document.getElementById('toc').classList.contains('open')) renderToc();
+}
+
+function setTab(ch) {
+  activeTab = ch;
+  document.querySelectorAll('.toc-tab').forEach(t => t.classList.toggle('active', t.dataset.ch === ch));
+  renderToc();
+}
+
+function renderToc() {
+  const grid = document.getElementById('tocGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  slides.forEach((sl, idx) => {
+    const ch = sl.dataset.chapter || 'Khác';
+    if (activeTab !== 'Tất cả' && ch !== activeTab) return;
+    const b = document.createElement('button');
+    b.className = 'toc-item' + (idx === cur ? ' cur' : '');
+    b.innerHTML = `<small>${String(idx + 1).padStart(2, '0')} · ${ch}</small><b>${sl.dataset.title}</b>`;
+    b.onclick = () => { go(idx); toggleToc(); };
+    grid.appendChild(b);
+  });
+}
+
+function copyCode(btn) {
+  const full = btn.dataset.full ? window.FULL_CODES[btn.dataset.full] : btn.closest('.code-box').querySelector('pre.code').innerText;
+  navigator.clipboard?.writeText(full);
+  const old = btn.textContent; btn.textContent = 'Đã chép!'; btn.classList.add('copied');
+  setTimeout(() => { btn.textContent = old; btn.classList.remove('copied'); }, 1200);
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); go(cur + 1); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
+  else if (e.key.toLowerCase() === 'm') toggleToc();
+  else if (e.key === 'Escape') document.getElementById('toc').classList.remove('open');
+});
+
+updateDock();
+
+function bigGcd(a, b) { while (b !== 0n) { const t = a % b; a = b; b = t; } return a; }
+
+// ================= SIM 1 (Bài 1 - Brute force) =================
+let s1 = { n: 20, a: 2, b: 5, x: 0, ans: 0, timer: null };
+function s1RenderGrid() {
+  const g = document.getElementById('s1Grid'); if (!g) return; g.innerHTML = '';
+  g.style.gridTemplateColumns = s1.n <= 12 ? 'repeat(6, 1fr)' : s1.n <= 20 ? 'repeat(10, 1fr)' : 'repeat(8, 1fr)';
+  for (let i = 1; i <= s1.n; i++) {
+    const d = document.createElement('div'); d.className = 'sc-cell'; d.id = `s1c-${i}`; d.textContent = i; g.appendChild(d);
+  }
+}
+function s1Reset() {
+  if (s1.timer) { clearInterval(s1.timer); s1.timer = null; const pb = document.getElementById('s1PlayBtn'); if (pb) pb.textContent = '▶ Tự chạy'; }
+  s1.x = 0; s1.ans = 0;
+  if (!document.getElementById('s1Grid')) return;
+  document.getElementById('s1Cur').textContent = '—';
+  document.getElementById('s1Ans').textContent = '0';
+  document.getElementById('s1ChkA').className = 'kv-box'; document.getElementById('s1ChkA').querySelector('b').textContent = '—';
+  document.getElementById('s1ChkB').className = 'kv-box'; document.getElementById('s1ChkB').querySelector('b').textContent = '—';
+  document.getElementById('s1Status').textContent = `Sẵn sàng (n = ${s1.n}, a = ${s1.a}, b = ${s1.b})`;
+  s1RenderGrid();
+}
+function s1Preset(n, a, b, btn) {
+  btn.parentElement.querySelectorAll('.btn-light').forEach(x => x.classList.remove('sel')); btn.classList.add('sel');
+  s1.n = n; s1.a = a; s1.b = b; s1Reset();
+}
+function s1Step() {
+  if (s1.x >= s1.n) {
+    if (s1.timer) { clearInterval(s1.timer); s1.timer = null; document.getElementById('s1PlayBtn').textContent = '▶ Tự chạy'; }
+    document.getElementById('s1Status').textContent = `Xong! Ans = ${s1.ans}`; return;
+  }
+  if (s1.x > 0) document.getElementById(`s1c-${s1.x}`)?.classList.remove('cur');
+  s1.x++;
+  const cell = document.getElementById(`s1c-${s1.x}`);
+  const okA = s1.x % s1.a === 0, okB = s1.x % s1.b === 0;
+  cell.classList.add('cur', okA && okB ? 'hit' : 'miss');
+  document.getElementById('s1Cur').textContent = s1.x;
+  const cA = document.getElementById('s1ChkA'); cA.className = 'kv-box ' + (okA ? 'kv-ok' : 'kv-no'); cA.querySelector('b').textContent = okA ? 'ĐÚNG' : 'sai';
+  const cB = document.getElementById('s1ChkB'); cB.className = 'kv-box ' + (okB ? 'kv-ok' : 'kv-no'); cB.querySelector('b').textContent = okB ? 'ĐÚNG' : 'sai';
+  if (okA && okB) { s1.ans++; document.getElementById('s1Ans').textContent = s1.ans; }
+  document.getElementById('s1Status').textContent = `x = ${s1.x} / ${s1.n} · Ans = ${s1.ans}`;
+}
+function s1Toggle() {
+  if (s1.timer) { clearInterval(s1.timer); s1.timer = null; document.getElementById('s1PlayBtn').textContent = '▶ Tự chạy'; return; }
+  if (s1.x >= s1.n) s1Reset();
+  document.getElementById('s1PlayBtn').textContent = '⏸ Dừng';
+  s1.timer = setInterval(s1Step, 300);
+}
+s1Reset();
+
+// ================= SIM 2 (Bài 1 - Jump race) =================
+let s2 = { a: 4, b: 6, max: 36, posA: 0, posB: 0, meets: [], timer: null };
+function s2Render() {
+  const rA = document.getElementById('s2RowA'), rB = document.getElementById('s2RowB');
+  if (!rA || !rB) return;
+  rA.style.gridTemplateColumns = `repeat(${s2.max / s2.a}, 1fr)`;
+  rB.style.gridTemplateColumns = `repeat(${s2.max / s2.b}, 1fr)`;
+  rA.innerHTML = ''; rB.innerHTML = '';
+  for (let v = s2.a; v <= s2.max; v += s2.a) {
+    const d = document.createElement('div');
+    d.className = 't-dot' + (s2.meets.includes(v) ? ' both-step' : v <= s2.posA ? ' a-step' : '') + (v === s2.posA ? ' head-a' : '');
+    d.textContent = v; rA.appendChild(d);
+  }
+  for (let v = s2.b; v <= s2.max; v += s2.b) {
+    const d = document.createElement('div');
+    d.className = 't-dot' + (s2.meets.includes(v) ? ' both-step' : v <= s2.posB ? ' b-step' : '') + (v === s2.posB ? ' head-b' : '');
+    d.textContent = v; rB.appendChild(d);
+  }
+  const g = Number(bigGcd(BigInt(s2.a), BigInt(s2.b)));
+  const l = (s2.a / g) * s2.b;
+  document.getElementById('s2LblA').textContent = `Người A (bước +${s2.a})`;
+  document.getElementById('s2LblB').textContent = `Người B (bước +${s2.b})`;
+  document.getElementById('s2PosA').textContent = `vị trí: ${s2.posA}`;
+  document.getElementById('s2PosB').textContent = `vị trí: ${s2.posB}`;
+  document.getElementById('s2Meet').innerHTML = s2.meets.length ? `Điểm gặp: <b>${s2.meets.join(', ')}</b>` : 'Điểm gặp: <b>chưa có</b>';
+  document.getElementById('s2Lcm').textContent = `Chu kỳ gặp = lcm(${s2.a}, ${s2.b}) = ${l}`;
+}
+function s2Reset() {
+  if (s2.timer) { clearInterval(s2.timer); s2.timer = null; const pb = document.getElementById('s2PlayBtn'); if (pb) pb.textContent = '▶ Tự chạy'; }
+  s2.posA = 0; s2.posB = 0; s2.meets = [];
+  if (document.getElementById('s2Status')) document.getElementById('s2Status').textContent = 'Nhấn "Nhảy tiếp" để kiểm chứng chu kỳ bội chung.';
+  s2Render();
+}
+function s2Preset(a, b, max, btn) {
+  btn.parentElement.querySelectorAll('.btn-light').forEach(x => x.classList.remove('sel')); btn.classList.add('sel');
+  s2.a = a; s2.b = b; s2.max = max; s2Reset();
+}
+function s2Step() {
+  if (s2.posA >= s2.max && s2.posB >= s2.max) {
+    if (s2.timer) { clearInterval(s2.timer); s2.timer = null; document.getElementById('s2PlayBtn').textContent = '▶ Tự chạy'; }
+    document.getElementById('s2Status').textContent = `Về đích! Gặp nhau ${s2.meets.length} lần.`; return;
+  }
+  if (s2.posA <= s2.posB && s2.posA < s2.max) s2.posA += s2.a;
+  else if (s2.posB < s2.max) s2.posB += s2.b;
+  if (s2.posA === s2.posB && s2.posA > 0 && !s2.meets.includes(s2.posA)) {
+    s2.meets.push(s2.posA);
+    document.getElementById('s2Status').textContent = `Gặp nhau tại ${s2.posA}!`;
+  } else {
+    document.getElementById('s2Status').textContent = `A = ${s2.posA}, B = ${s2.posB}`;
+  }
+  s2Render();
+}
+function s2Toggle() {
+  if (s2.timer) { clearInterval(s2.timer); s2.timer = null; document.getElementById('s2PlayBtn').textContent = '▶ Tự chạy'; return; }
+  if (s2.posA >= s2.max && s2.posB >= s2.max) s2Reset();
+  document.getElementById('s2PlayBtn').textContent = '⏸ Dừng';
+  s2.timer = setInterval(s2Step, 420);
+}
+s2Reset();
+
+// ================= SIM 3 (Bài 1 - Euclid gcd) =================
+let s3 = { origA: 48n, rows: [], shown: 0 };
+function s3Build(a, b) {
+  s3.origA = BigInt(a); s3.rows = []; s3.shown = 0;
+  let x = BigInt(a), y = BigInt(b), step = 1;
+  while (y !== 0n) {
+    s3.rows.push({ step, a: x, b: y, r: x % y, done: false });
+    const t = x % y; x = y; y = t; step++;
+  }
+  s3.rows.push({ step, a: x, b: 0n, r: null, done: true });
+}
+function s3Render() {
+  const tb = document.getElementById('s3Body'); if (!tb) return; tb.innerHTML = '';
+  for (let i = 0; i < s3.shown; i++) {
+    const row = s3.rows[i];
+    const tr = document.createElement('tr');
+    tr.className = row.done ? 'done-row' : (i === s3.shown - 1 ? 'active-row' : '');
+    tr.innerHTML = `<td>#${row.step}</td><td>${row.a}</td><td>${row.b}</td><td>${row.done ? '—' : row.r}</td><td>${row.done ? 'Dừng! gcd = ' + row.a : '(' + row.b + ', ' + row.r + ')'}</td>`;
+    tb.appendChild(tr);
+  }
+  const last = s3.rows[s3.shown - 1];
+  document.getElementById('s3Steps').textContent = `${s3.shown} / ${s3.rows.length}`;
+  if (last && last.done) {
+    document.getElementById('s3Gcd').textContent = last.a.toString();
+    document.getElementById('s3DivG').textContent = (s3.origA / last.a).toString();
+  } else {
+    document.getElementById('s3Gcd').textContent = 'đang tính…';
+    document.getElementById('s3DivG').textContent = '—';
+  }
+}
+function s3Run(a, b, btn) {
+  if (btn) { btn.parentElement.querySelectorAll('.btn-light').forEach(x => x.classList.remove('sel')); btn.classList.add('sel'); }
+  s3Build(a, b); s3.shown = 1; s3Render();
+}
+function s3Step() { if (s3.shown < s3.rows.length) { s3.shown++; s3Render(); } }
+function s3All() { s3.shown = s3.rows.length; s3Render(); }
+s3Run(48, 18);
+
+// ================= SIM 4 (Bài 1 - Overflow lab) =================
+const LL_MAX = (1n << 63n) - 1n;
+const ULL_MAX = (1n << 64n) - 1n;
+const MOD64 = 1n << 64n;
+function s4Set(n, a, b) {
+  document.getElementById('s4N').value = n;
+  document.getElementById('s4A').value = a;
+  document.getElementById('s4B').value = b;
+  s4Run();
+}
+function s4Run() {
+  const nEl = document.getElementById('s4N'); if (!nEl) return;
+  let n, a, b;
+  try {
+    n = BigInt(nEl.value.trim());
+    a = BigInt(document.getElementById('s4A').value.trim());
+    b = BigInt(document.getElementById('s4B').value.trim());
+    if (n <= 0n || a <= 0n || b <= 0n) throw new Error();
+  } catch { return; }
+  const g = bigGcd(a, b), x = a / g, prod = x * b;
+  const digits = prod.toString().length;
+  const bar = document.getElementById('s4Bar');
+  bar.style.width = Math.min(100, Math.round((digits / 36) * 100)) + '%';
+  bar.style.background = prod > ULL_MAX ? '#e11d48' : prod > LL_MAX ? '#d97706' : '#059669';
+  document.getElementById('s4Digits').textContent = `${digits} chữ số`;
+  document.getElementById('s4ProdLbl').textContent = prod > ULL_MAX ? '(a/g)×b — TRÀN CẢ ULL!' : prod > LL_MAX ? '(a/g)×b — TRÀN long long!' : '(a/g)×b — AN TOÀN';
+  const wrapVal = prod % MOD64;
+  const wrapBox = document.getElementById('s4Wrap');
+  if (prod > ULL_MAX) wrapBox.textContent = wrapVal === 0n ? '0 (chia cho 0!)' : `quay vòng → ${wrapVal}`;
+  else wrapBox.textContent = `${prod} (chưa tràn ULL)`;
+  const over = x > (n / b);
+  document.getElementById('s4CheckBox').className = 'kv-box ' + (over ? 'kv-no' : 'kv-ok');
+  document.getElementById('s4Check').textContent = over ? 'ĐÚNG → dừng, in 0' : 'SAI → nhân an toàn';
+  document.getElementById('s4Ans').textContent = over ? '0' : (n / prod).toString();
+}
+s4Run();
+
+// ================= SIM 5 (Bài 2 - cnt0, cnt1, val, First — 1-based) =================
+const B2_STR = 'AbCde56f7';
+let b2 = { i: 0, cnt0: 0, cnt1: 0, first: { 0: 0 }, best: 0, bestL: 0, bestR: 0, hist: [] };
+function b2Reset() {
+  b2 = { i: 0, cnt0: 0, cnt1: 0, first: { 0: 0 }, best: 0, bestL: 0, bestR: 0, hist: [] };
+  b2Render('Khởi tạo First[0] = 0. Nhấn "+1 ký tự" để xem cnt0, cnt1 và val = cnt0 − cnt1.');
+}
+function b2IsDigit(c) { return c >= '0' && c <= '9'; }
+function b2Step() {
+  if (b2.i >= B2_STR.length) {
+    b2Render(`Hoàn tất! Đoạn dài nhất [${b2.bestL}..${b2.bestR}] = "${B2_STR.slice(b2.bestL - 1, b2.bestR)}" dài ${b2.best}.`);
+    return;
+  }
+  b2.i++;
+  const ch = B2_STR[b2.i - 1];
+  const isDig = b2IsDigit(ch);
+  if (isDig) b2.cnt1++; else b2.cnt0++;
+  const val = b2.cnt0 - b2.cnt1;
+  b2.hist[b2.i] = { c0: b2.cnt0, c1: b2.cnt1, val };
+  let msg = `i=${b2.i} ('${ch}' là ${isDig ? 'chữ số → cnt1++' : 'chữ cái → cnt0++'}): val = ${b2.cnt0} − ${b2.cnt1} = ${val}. `;
+  let matched = false;
+  if (val in b2.first) {
+    const l = b2.first[val];
+    const len = b2.i - l;
+    matched = true;
+    msg += `Trùng First[${val}] = ${l} → đoạn [${l + 1}..${b2.i}] dài ${len}!`;
+    if (len > b2.best) { b2.best = len; b2.bestL = l + 1; b2.bestR = b2.i; }
+  } else {
+    b2.first[val] = b2.i;
+    msg += `Lần đầu gặp val=${val} → lưu First[${val}] = ${b2.i}.`;
+  }
+  b2Render(msg, matched);
+}
+function b2All() { while (b2.i < B2_STR.length) b2Step(); }
+function b2Render(msg, matched) {
+  const strip = document.getElementById('b2Strip'); if (!strip) return; strip.innerHTML = '';
+  for (let i = 1; i <= B2_STR.length; i++) {
+    const ch = B2_STR[i - 1], isDig = b2IsDigit(ch);
+    const cls = ['b2-cell'];
+    if (b2.best > 0 && i >= b2.bestL && i <= b2.bestR) cls.push('in-best');
+    if (i === b2.i) cls.push(matched ? 'match' : 'cur');
+    const h = b2.hist[i];
+    const div = document.createElement('div');
+    div.className = cls.join(' ');
+    div.innerHTML = `<div style="font-size:10.5px;color:#64748b;font-family:var(--mono);">i=${i}</div><div class="ch">${ch}</div><div class="val" style="color:${isDig ? '#b45309' : '#1d4ed8'}">${h ? h.c0 + ' / ' + h.c1 : (isDig ? 'số' : 'chữ')}</div><div class="bal">${h ? 'val=' + h.val : '—'}</div>`;
+    strip.appendChild(div);
+  }
+  document.getElementById('b2Msg').textContent = msg;
+  document.getElementById('b2Best').textContent = b2.best;
+  const fp = Object.entries(b2.first).sort((a,b) => Number(a[0]) - Number(b[0])).map(([k,v]) => `<span><b>First[${k}]</b>=${v}</span>`).join(' · ');
+  document.getElementById('b2Map').innerHTML = fp;
+}
+b2Reset();
+
+// ================= SIM 6 (Bài 3 - Cap min(a_i, D) + k red target cols) =================
+const B3_A = [8, 6, 2, 1], B3_K = 3, B3_MAXH = 8;
+function b3SetD(D, btn) {
+  if (btn) { btn.parentElement.querySelectorAll('.btn-light').forEach(x => x.classList.remove('sel')); btn.classList.add('sel'); }
+  const wrap = document.getElementById('b3Bars'); if (!wrap) return;
+  wrap.querySelectorAll('.b3-col, .b3-div').forEach(e => e.remove());
+  let sum = 0;
+  const parts = [];
+  B3_A.forEach((v, idx) => {
+    const keep = Math.min(v, D), cut = v - keep;
+    sum += keep;
+    parts.push(keep);
+    const col = document.createElement('div'); col.className = 'b3-col';
+    const keepPx = Math.round((keep / B3_MAXH) * 188);
+    const cutPx = Math.round((cut / B3_MAXH) * 188);
+    col.innerHTML = `<div class="b3-val">${keep}/${v}</div><div class="b3-stack"><div class="b3-keep" style="height:${keepPx}px;"></div><div class="b3-cut" style="height:${cutPx}px;"></div></div><div class="b3-lbl">a${idx+1}=${v}</div>`;
+    wrap.appendChild(col);
+  });
+  const div = document.createElement('div'); div.className = 'b3-div'; wrap.appendChild(div);
+  const dPx = Math.round((Math.min(D, B3_MAXH) / B3_MAXH) * 188);
+  for (let t = 1; t <= B3_K; t++) {
+    const col = document.createElement('div'); col.className = 'b3-col';
+    col.innerHTML = `<div class="b3-val red">${D}</div><div class="b3-red" style="height:${dPx}px;"></div><div class="b3-lbl red">cần ${t}</div>`;
+    wrap.appendChild(col);
+  }
+  const line = document.getElementById('b3CapLine');
+  line.style.bottom = (31 + dPx) + 'px';
+  document.getElementById('b3CapTag').textContent = `trần D = ${D}`;
+  const need = B3_K * D, ok = sum >= need;
+  document.getElementById('b3Sum').textContent = sum;
+  document.getElementById('b3Need').textContent = need;
+  const vBox = document.getElementById('b3Verdict');
+  vBox.className = 'kv-box ' + (ok ? 'kv-ok' : 'kv-no');
+  vBox.querySelector('b').textContent = ok ? `ĐỦ (${sum} ≥ ${need}) ✓` : `THIẾU (${sum} < ${need}) ✗`;
+  const note = document.getElementById('b3Note');
+  if (note) {
+    note.textContent = ok
+      ? `Tại D = ${D}: gom phần xanh (${parts.join('+')}=${sum}) đủ lấp đầy k = ${B3_K} cột đỏ cao ${D} (${need} ca)!`
+      : `Tại D = ${D}: phần xanh (${parts.join('+')}=${sum}) KHÔNG đủ lấp đầy k = ${B3_K} cột đỏ cao ${D} (${need} ca)!`;
+  }
+}
+b3SetD(3);
+
+// ================= SIM 7 (Bài 4 - Monotonic Deques) =================
+const B4_A = [2, 10, 4, 9, 6, 12], B4_S = [1, 8, 3, 4, 6, 16], B4_M = 5;
+let b4 = { r: -1, l: 0, dqMax: [], dqMin: [], best: 0, bestL: -1, bestR: -1 };
+function b4Reset() {
+  b4 = { r: -1, l: 0, dqMax: [], dqMin: [], best: 0, bestL: -1, bestR: -1 };
+  b4Render('Nhấn "+1 bước" để mở rộng right và cập nhật 2 deque.');
+}
+function b4Step() {
+  if (b4.r >= B4_S.length - 1) { b4Render(`Hoàn tất! Đoạn dài nhất có max − min ≤ 5 là dài ${b4.best}.`); return; }
+  b4.r++;
+  const r = b4.r;
+  while (b4.dqMax.length && B4_S[b4.dqMax[b4.dqMax.length - 1]] <= B4_S[r]) b4.dqMax.pop();
+  b4.dqMax.push(r);
+  while (b4.dqMin.length && B4_S[b4.dqMin[b4.dqMin.length - 1]] >= B4_S[r]) b4.dqMin.pop();
+  b4.dqMin.push(r);
+  let shrunk = false;
+  while (B4_S[b4.dqMax[0]] - B4_S[b4.dqMin[0]] > B4_M) {
+    shrunk = true;
+    if (b4.dqMax[0] === b4.l) b4.dqMax.shift();
+    if (b4.dqMin[0] === b4.l) b4.dqMin.shift();
+    b4.l++;
+  }
+  const len = r - b4.l + 1;
+  if (len > b4.best) { b4.best = len; b4.bestL = b4.l; b4.bestR = r; }
+  const diff = B4_S[b4.dqMax[0]] - B4_S[b4.dqMin[0]];
+  b4Render(`r=${r} (s=${B4_S[r]}): ${shrunk ? 'hiệu > 5 → kéo left lên ' + b4.l + '. ' : ''}Cửa sổ [${b4.l}..${r}], hiệu = ${diff}, dài = ${len}.`);
+}
+function b4All() { while (b4.r < B4_S.length - 1) b4Step(); }
+function b4Render(msg) {
+  const strip = document.getElementById('b4Strip'); if (!strip) return; strip.innerHTML = '';
+  for (let i = 0; i < B4_S.length; i++) {
+    const d = document.createElement('div');
+    let cls = 'b4-cell';
+    if (b4.r >= 0 && i >= b4.l && i <= b4.r) cls += ' in-win';
+    else if (b4.r === B4_S.length - 1 && i >= b4.bestL && i <= b4.bestR) cls += ' best-win';
+    d.className = cls;
+    d.innerHTML = `<div class="idx">i=${i}</div><div class="sv">${B4_S[i]}</div><div class="av">a=${B4_A[i]}</div>`;
+    strip.appendChild(d);
+  }
+  document.getElementById('b4Msg').textContent = msg;
+  document.getElementById('b4DqMax').textContent = '[' + b4.dqMax.map(i => B4_S[i]).join(', ') + ']';
+  document.getElementById('b4DqMin').textContent = '[' + b4.dqMin.map(i => B4_S[i]).join(', ') + ']';
+  document.getElementById('b4Diff').textContent = b4.dqMax.length ? (B4_S[b4.dqMax[0]] - B4_S[b4.dqMin[0]]) : '—';
+  document.getElementById('b4Best').textContent = b4.best;
+}
+b4Reset();
+
+// ================= SIM 8 (Bài 5 - Stairs DP VD1) =================
+// n=5, k=3, L=1, bad={2}
+const B5_DATA = {
+  0: { dp0: [1, 1, 0, 0, 0, 0], dp1: [0, 0, 0, 0, 0, 0], note: 'Lớp j = 0 (không dùng bước dài): gặp bậc 2 hỏng nên bị chặn đứng, dp0[5][0] = 0.' },
+  1: { dp0: [0, 0, 0, 0, 2, 3], dp1: [0, 0, 0, 2, 1, 0], note: 'Lớp j = 1 (đúng 1 bước dài): nhảy từ dp0[0..1][0] qua bậc 2 → dp1[3]=2, dp1[4]=1; rồi đi bước ngắn → dp0[4]=2, dp0[5]=3.' }
+};
+function b5Show(c, btn) {
+  if (btn) { btn.parentElement.querySelectorAll('.btn-light').forEach(x => x.classList.remove('sel')); btn.classList.add('sel'); }
+  const g = document.getElementById('b5Grid'); if (!g) return; g.innerHTML = '';
+  const data = B5_DATA[c];
+  for (let i = 0; i <= 5; i++) {
+    const d = document.createElement('div');
+    d.className = 'b5-step' + (i === 2 ? ' broken' : i === 5 ? ' cur-step' : '');
+    if (i === 2) {
+      d.innerHTML = `<div class="st-i">Bậc 2</div><div style="font-size:20px;margin:8px 0;color:#e11d48;font-weight:900;">✗ HỎNG</div><div style="font-size:11.5px;color:#9f1239;font-family:var(--mono);">dp=0</div>`;
+    } else {
+      d.innerHTML = `<div class="st-i">Bậc ${i}</div><div class="st-dp dp0-pill">dp0 = ${data.dp0[i]}</div><div class="st-dp dp1-pill">dp1 = ${data.dp1[i]}</div>`;
+    }
+    g.appendChild(d);
+  }
+  document.getElementById('b5Note').textContent = data.note;
+}
+b5Show(0);
+
+  </script>
+</body>
+</html>
